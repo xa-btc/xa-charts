@@ -1,3 +1,4 @@
+import { loadMarketCaps } from "./market-caps.js";
 import {dailyStats} from "./market-day.js";
 import {sourceControls, sourceRequest} from "./source-controls.js";
 import {health, json, products, pineSpotHistory} from "./markets.js";
@@ -72,6 +73,8 @@ export function dataSources({db, scanner, online, selected, refresh, remove, cha
       return fx.date;
     },"KRW reference");
   }
+  controls.add("CoinPaprika","Reference","CoinPaprika market caps","api.coinpaprika.com",async () =>
+    Object.keys(await loadMarketCaps()).length + " USD market caps");
   let stopIndex;
   controls.add("DERIBIT","Reference","Deribit volatility","www.deribit.com",() => probeReference("DERIBIT"),{
     start() { stopIndex = streamVolatilityIndices((...args) => scanner.quote(...args)); },

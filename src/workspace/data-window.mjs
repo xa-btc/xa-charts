@@ -181,3 +181,54 @@ export function dataWindow({current,cell,el,active}){
   }
   return {open,schedule};
 }
+
+// Calendar entries use the same UTC completeness rules as Seasonality.
+export function calendarWindow(asOf, frequency, months) {
+  const day=86400, today=Math.floor(asOf/day)*day;
+  const date=new Date(today*1000);
+  const month = offset => Date.UTC(date.getUTCFullYear(),date.getUTCMonth()+offset,1)/1000;
+  if (frequency==="Monthly") return {start:month(1-months),end:today+day};
+  const end=frequency==="Weekly" ? today-((date.getUTCDay()+6)%7)*day : today;
+  const anchor=new Date(end*1000);
+  const y=anchor.getUTCFullYear(), m=anchor.getUTCMonth()-months;
+  const d=Math.min(anchor.getUTCDate(),new Date(Date.UTC(y,m+1,0)).getUTCDate());
+  let start=Date.UTC(y,m,d)/1000;
+  if (frequency==="Weekly") start+=((end-start)/day%7)*day;
+  return {start,end};
+}
+
+export function returnCalendar(bars, asOf, frequency, months) {
+  let {start,end}=calendarWindow(asOf,frequency,months);
+  const names="Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
+  const monthly=frequency==="Monthly", weekly=frequency==="Weekly";
+  const headings=monthly ? names : Array.from({length:weekly?5:31},(_,i)=>weekly?"Mon "+(i+1):String(i+1));
+  const closes=new Map(), groups=new Map(), day=86400;
+  seasonInputs(bars,1440,asOf,0,({time,bar})=>closes.set(time,bar.close));
+  // Only the month-to-date cell may use a forming daily candle.
+  const today=Math.floor(asOf/day)*day;
+  const currentMonth=monthly?calendarWindow(asOf,"Monthly",1).start:null;
+  if(monthly){
+    const live=bars.find(b=>b.time===today);
+    if(Number.isFinite(live?.close) && live.close>0)closes.set(today,live.close);
+    else if(today>currentMonth)end=today;
+  }
+  let count=0,positive=0,negative=0;
+  for(let t=start;t<end;) {
+    const date=new Date(t*1000), y=date.getUTCFullYear(), m=date.getUTCMonth(), d=date.getUTCDate();
+    const next=monthly ? Math.min(end,Date.UTC(y,m+1,1)/1000) : t+day*(weekly?7:1);
+    const label=monthly?String(y):names[m]+" "+y;
+    if(!groups.has(label))groups.set(label,Array(headings.length).fill(null));
+    const index=monthly?m:weekly?Math.floor((d-1)/7):d-1;
+    let complete=closes.has(t-day);
+    for(let cursor=t;complete && cursor<next;cursor+=day)complete=closes.has(cursor);
+    const value=complete?seasonValue(closes.get(next-day),closes.get(t-day),false):null;
+    if(Number.isFinite(value)){
+      count++;
+      if(value>0)positive++;
+      if(value<0)negative++;
+    }
+    groups.get(label)[index]={start:t,end:next,mtd:t===currentMonth,value:Number.isFinite(value)?value:null};
+    t=next;
+  }
+  return {headings,rows:[...groups].reverse(),start,end,count,positive,negative};
+}

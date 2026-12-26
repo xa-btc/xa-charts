@@ -1,7 +1,7 @@
 [Setup]
 AppId=xa-btc.xa-charts.future
 AppName=XA Charts
-AppVersion=1.0.0
+AppVersion=1.0.1
 VersionInfoVersion={#GetFileVersion(AddBackslash(Payload) + "XA Charts.exe")}
 AppPublisher=xa-btc
 DefaultDirName={localappdata}\Programs\XA Charts

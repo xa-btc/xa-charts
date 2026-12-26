@@ -1,5 +1,6 @@
+import { calendarWindow, returnCalendar } from "./data-window.mjs";
 import {exportPalette,uiText} from "./workspace-controls.js";
-import { columns, metrics, byValue, treemap } from "./columns.mjs";
+import { columns, metrics, byValue, treemap, heatViews as views, heatSides, heatPeriods, heatHistory, heatLimits as limits, heatLayouts as layouts, initialMaps, validMaps, rankMap } from "./columns.mjs";
 import { breadth, evaluate } from "./screens.mjs";
 import { ppt } from "./xa.mjs";
 
@@ -50,9 +51,10 @@ export function validateScreen(spec) {
   );
   for (const k of Object.keys(spec))
     assert(
-      ["version", "venue", "revision", ...Object.keys(defaults)].includes(k),
+      ["version", "venue", "revision", "maps", ...Object.keys(defaults)].includes(k),
       "Unsupported preset field " + k,
     );
+  assert(spec.maps === undefined || validMaps(spec.maps), "Invalid heatmap options");
   const lib = columns(spec.formulas),
     fields = metrics.concat(lib.names);
   for (const k of ["a", "b", "sort", "color"])
@@ -94,12 +96,55 @@ function heatColor(value,limit){
   return heatColors[4+Math.sign(value)*band];
 }
 // Render the frozen screen directly, independent of panel height, scroll and hover.
-function heatPng(grid, market, spec, cutoff, limitLabel, omitted) {
-  const palette=exportPalette();
+function heatPng(panels, layout) {
   const canvas=document.createElement("canvas");
-  canvas.width=1800;
-  canvas.height=1200;
+  const cols=layout==="Stacked" || panels.length===1 ? 1 : 2;
+  canvas.width=1800*cols;
+  canvas.height=1200*Math.ceil(panels.length/cols);
   const c=canvas.getContext("2d");
+  c.fillStyle=exportPalette().bg;
+  c.fillRect(0,0,canvas.width,canvas.height);
+  panels.forEach((panel,i)=>{
+    const centered=cols===2 && panels.length%2 && i===panels.length-1;
+    c.save();
+    c.translate(centered?900:(i%cols)*1800,Math.floor(i/cols)*1200);
+    drawHeat(c,panel);
+    c.restore();
+  });
+  return encodePng(canvas);
+}
+
+function encodePng(canvas) {
+  return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error("Could not encode heatmap PNG")),"image/png"));
+}
+
+function copyButton(x, panels, layout, caption) {
+  return imageButton(x,()=>heatPng(panels,layout),caption,"XA-Charts-Heatmap.png");
+}
+
+function imageButton(x,render,caption,filename) {
+  const feedback=x.el("span");
+  feedback.setAttribute("role","status");
+  const copy=x.btn(caption,async()=>{
+    const png=render();
+    try {
+      await navigator.clipboard.write([new ClipboardItem({"image/png":png})]);
+      feedback.textContent="Copied";
+    } catch {
+      const a=document.createElement("a");
+      a.href=URL.createObjectURL(await png);
+      a.download=filename;
+      a.click();
+      setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+      feedback.textContent="Clipboard unavailable. PNG download started.";
+    }
+    setTimeout(()=>{feedback.textContent="";},3500);
+  },true);
+  return [feedback,copy];
+}
+
+function drawHeat(c,{grid,market,spec,cutoff,limitLabel,omitted}) {
+  const palette=exportPalette();
   c.fillStyle=palette.strip;
   c.fillRect(0,0,1800,1200);
   c.textBaseline="middle";
@@ -108,13 +153,16 @@ function heatPng(grid, market, spec, cutoff, limitLabel, omitted) {
     c.fillStyle=color;
     c.fillText(text,x,y,maxWidth);
   }
-  draw(market.replace(/^Markets\b/,uiText("Markets"))+"  /  "+uiText("Heatmap"),24,37,32,690,palette.ink);
-  draw(uiText("Area")+": "+uiText(spec.size)+"    "+uiText("Color")+": "+uiText(spec.color),746,37,22,590,palette.muted);
+  draw(market.replace(/^Markets\b/,uiText("Markets"))+"  /  "+uiText(spec.title)+" · "+spec.period,24,37,32,690,palette.ink);
+  const area = spec.title===views.cap && spec.rows.some(r=>r.source==="CoinPaprika")
+    ? "USD cap · CoinPaprika" : spec.title===views.volume && spec.rows.some(r=>r.estimated)
+      ? "Volume (est.)" : spec.area ?? spec.size;
+  draw(uiText("Area")+": "+uiText(area)+"    "+uiText("Color")+": "+uiText(spec.color),746,37,22,590,palette.muted);
   c.textAlign="right";
   draw("XA Charts",1776,37,30,380,palette.accent);
   c.textAlign="center";
   for(const node of grid.children){
-    const [icon,symbol,value]=node.children;
+    const [icon,symbol,value,change]=node.children;
     const edge=(start,length,total)=>Math.round((parseFloat(start)+parseFloat(length))*total/100);
     const x=edge(node.style.left,"0",1800), y=edge(node.style.top,"0",1060)+74;
     const w=edge(node.style.left,node.style.width,1800)-x;
@@ -126,9 +174,10 @@ function heatPng(grid, market, spec, cutoff, limitLabel, omitted) {
     if(d<20)continue;
     const cx=x+w/2-1,cy=y+h/2-1;
     const showTicker=w>=48&&h>=50,showValue=w>=70&&h>=76;
-    const radius=Math.min(37,d*(showTicker?.17:.32));
-    const font=Math.min(38,Math.floor(d*.19));
-    const iconY=cy-(showValue?font*1.24:showTicker?font*.7:0);
+    const showChange=change && w>=86 && h>=102;
+    const radius=Math.min(37,d*(showChange ? .13 : showTicker ? .17 : .32));
+    const font=Math.min(38,Math.floor(d*(showChange ? .15 : .19)));
+    const iconY=cy-(showChange ? font*1.92 : showValue ? font*1.24 : showTicker ? font*.7 : 0);
     c.fillStyle=icon.style.backgroundColor;
     c.beginPath();
     c.arc(cx,iconY,radius,0,2*Math.PI);
@@ -137,9 +186,10 @@ function heatPng(grid, market, spec, cutoff, limitLabel, omitted) {
     const baseline=iconY+radius+font*.8;
     if(showTicker)draw(symbol.textContent,cx,baseline,font,w-10);
     if(showValue)draw(value.textContent,cx,baseline+font*1.2,font*.89,w-10,"#fff",500);
+    if(showChange)draw(change.textContent,cx,baseline+font*2.22,font*.75,w-10,"#fff",500);
   }
   c.textAlign="left";
-  const stamp=new Date(cutoff).toISOString().slice(0,19).replace("T"," ")+" UTC";
+  const stamp=spec.range ?? new Date(cutoff).toISOString().slice(0,19).replace("T"," ")+" UTC";
   draw(stamp+"    /    "+grid.childElementCount+" "+uiText("markets")+(omitted?"    /    "+omitted+" "+uiText("unweighted omitted"):""),24,1167,20,760,palette.muted);
   draw(uiText("Gray: zero or missing"),814,1167,19,275,palette.muted);
   c.textAlign="right";
@@ -147,13 +197,16 @@ function heatPng(grid, market, spec, cutoff, limitLabel, omitted) {
   heatColors.forEach((color,i)=>{c.fillStyle=color;c.fillRect(1275+i*41,1159,39,16);});
   c.textAlign="left";
   draw(limitLabel[1],1658,1167,20,125,palette.ink);
-  return new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
+
 }
+const compactValue = new Intl.NumberFormat("en-US", {notation:"compact", maximumSignificantDigits:3});
 function tileMap(x, rows, spec, jump, cutoff) {
   const { el, btn, fmt } = x,
     box = el("div"),
     grid = el("div", "", "nxTreemap");
   const { cells, missing } = treemap(rows, spec.size);
+  if (spec.excluded) missing.push(...spec.excluded);
+  const financial = spec.title === views.volume || spec.title === views.cap;
   const percent=["change","ppt"].includes(spec.color);
   const magnitudes=cells.map(c=>Math.abs(c.row[spec.color])).filter(v=>Number.isFinite(v)&&v>0).sort((a,b)=>a-b);
   const limit=magnitudes[Math.floor(magnitudes.length*.9)]||1;
@@ -169,7 +222,7 @@ function tileMap(x, rows, spec, jump, cutoff) {
   const venues=new Set(rows.map(r=>r.venue));
   const quotes=new Set(rows.map(r=>r.pair.split("-").at(-1)));
   const market=(venues.size===1?rows[0].venue:"Markets")+(quotes.size===1?" / "+[...quotes][0]:"");
-  head.append(el("strong",market),el("span","Area · "+spec.size+"    /    Color · "+spec.color));
+  head.append(el("strong",spec.title+" · "+market+" · "+spec.period),el("span","Area · "+(spec.area ?? spec.size)+"    /    Color · "+spec.color));
   const scale=el("div","","nxHeatScale");
   scale.append(el("span",label(-limit)));
   for(const color of heatColors){
@@ -180,35 +233,18 @@ function tileMap(x, rows, spec, jump, cutoff) {
   scale.append(el("span",label(limit)));
   scale.title="Gray: zero or missing. Color saturates at the 90th percentile of absolute values.";
   head.append(scale);
-  if(cells.length){
-    const feedback=el("span");
-    feedback.setAttribute("role","status");
-    const copy=btn("Copy PNG",async()=>{
-      const png=heatPng(grid,market,spec,cutoff,[label(-limit),label(limit)],missing.length);
-      try{
-        await navigator.clipboard.write([new ClipboardItem({"image/png":png})]);
-        feedback.textContent="Copied";
-      }catch{
-        const blob=await png;
-        if(!blob)throw Error("Could not encode heatmap PNG");
-        const a=document.createElement("a");
-        a.href=URL.createObjectURL(blob);
-        a.download="XA-Charts-Heatmap.png";
-        a.click();
-        setTimeout(()=>URL.revokeObjectURL(a.href),30000);
-        feedback.textContent="Clipboard unavailable. PNG download started.";
-      }
-      setTimeout(()=>{feedback.textContent="";},3500);
-    },true);
-    copy.title="Copy the full heatmap as an image";
-    head.append(feedback,copy);
-  }
+  const panel={grid,market,spec,cutoff,limitLabel:[label(-limit),label(limit)],omitted:missing.length};
+  if(cells.length) head.append(...copyButton(x,[panel],"Automatic","Copy PNG"));
   const detail=el("div","","nxHeatDetail");
-  const hint="Select a market to open its chart · Gray indicates zero or missing data";
+  const hint="Select a market to open its chart · Gray indicates zero or missing data"+
+    (spec.title===views.volume && rows.some(r=>r.estimated) ? " · Includes estimated turnover" : "");
   detail.textContent=hint;
   box.className="nxHeatMap";
   box.append(head);
+  if(spec.coverage) box.append(el("small",spec.coverage,"nxHeatDetail"));
+  if(!cells.length) box.append(el("p","No eligible markets for this heatmap.","nxHeatDetail"));
   for (const { row: r, x: left, y, w, h } of cells) {
+    const currency = spec.title === views.cap ? "USD" : r.pair.split("-").at(-1);
     const value = r[spec.color],
       text =
         r.key +
@@ -217,9 +253,10 @@ function tileMap(x, rows, spec, jump, cutoff) {
         " " +
         fmt(value, 3) + (Number.isFinite(value)?unit:"") +
         " · " +
-        spec.size +
+        (spec.area ?? spec.size) +
         " " +
-        (spec.size === "equal" ? 1 : fmt(r[spec.size], 3));
+        fmt(r[spec.size], 3) + (spec.title === views.volume ? " "+currency : "") +
+        (r.source ? " · "+r.source : "") + (r.estimated && spec.title===views.volume ? " · Estimated volume" : "");
     const node = btn("", () => jump(r));
     const asset=r.pair.split("-")[0];
     const ticker=quotes.size===1?asset:r.pair;
@@ -228,10 +265,16 @@ function tileMap(x, rows, spec, jump, cutoff) {
     icon.style.background=color;
     icon.setAttribute("aria-hidden","true");
     const symbol=el("strong",ticker);
-    const amount=el("span",label(value),"nxHeatValue");
+    const number = financial ? compactValue.format(r[spec.size]) : "";
+    const amount=el("span",financial ? (currency==="USD" ? "$"+number : number+" "+currency) : label(value),"nxHeatValue");
     symbol.style.setProperty("--letters",Math.max(4,ticker.length));
     amount.style.setProperty("--letters",Math.max(6,amount.textContent.length));
     node.append(icon,symbol,amount);
+    if (financial) {
+      const change=el("span",label(value),"nxHeatChange");
+      change.style.setProperty("--letters",Math.max(6,change.textContent.length));
+      node.append(change);
+    }
     const reveal=()=>{detail.textContent=text;};
     const clear=()=>{detail.textContent=grid.querySelector(":focus")?.title||hint;};
     node.onmouseenter=node.onfocus=reveal;
@@ -254,13 +297,182 @@ function tileMap(x, rows, spec, jump, cutoff) {
     list.append(
       el(
         "summary",
-        "Missing or nonpositive " + spec.size + " · " + missing.length,
+        "Missing or zero " + (spec.area ?? spec.size) + " · " + missing.length,
       ),
     );
     for (const r of missing) list.append(btn(r.key, () => jump(r)));
     box.append(list);
   }
-  return box;
+  return {box,panel:cells.length ? panel : null};
+}
+
+const isoDay = seconds => new Date(seconds*1000).toISOString().slice(0,10);
+
+function calendarTable(x, result, title, range, summary) {
+  const {el}=x;
+  const table=el("table","","nxReturns");
+  table.setAttribute("aria-label",title);
+  const head=table.createTHead().insertRow();
+  const body=table.createTBody();
+  const labels=["UTC",...result.headings];
+  for(const text of labels)head.append(el("th",text));
+  const values=result.rows.flatMap(([,cells])=>cells.map(c=>Math.abs(c?.value))).filter(v=>v>0).sort((a,b)=>a-b);
+  const limit=values[Math.floor(values.length*.9)] || 1;
+  const weekly=labels.length===6;
+  const cells=result.rows.flatMap(([,row])=>row).filter(Boolean);
+  const legend=["Close to close",cells.some(c=>c.mtd && c.value!=null)?"* Month to date (UTC)":"Completed UTC periods"];
+  if(cells.some(c=>c.value==null))legend.push("— Missing history");
+  if(weekly)legend.push("Weeks run Monday to Sunday, labeled by start date");
+  const footer=legend.join(" · ");
+  for(const [label,cells] of result.rows){
+    const tr=body.insertRow();
+    tr.append(el("th",label));
+    for(const cell of cells){
+      const td=tr.insertCell();
+      if(!cell)continue;
+      const {start,end,value}=cell;
+      const dates=isoDay(start)+(end-start>86400?" – "+isoDay(end-86400):"");
+      const sign=value>0?"+":value<0?"−":"";
+      const text=value==null?"—":sign+(value && Math.abs(value)<.01?"<0.01":Math.abs(value).toFixed(2))+"%";
+      td.textContent=(weekly?isoDay(start).slice(5)+"  ":"")+text+(cell.mtd && value!=null?"*":"");
+      td.title=dates+" UTC · "+(value==null?"Incomplete history":text+(cell.mtd?" month to date":""));
+      td.setAttribute("aria-label",td.title);
+      if(value!=null)td.style.backgroundColor=heatColor(value,limit);
+    }
+  }
+  function png(){
+    const palette=exportPalette(), canvas=el("canvas");
+    const width=weekly?255:labels.length>20?112:140, left=156, height=42;
+    canvas.width=left+width*(labels.length-1)+32;
+    canvas.height=166+height*table.rows.length;
+    const ctx=canvas.getContext("2d");
+    ctx.fillStyle=palette.bg;
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.textBaseline="middle";
+    ctx.font="bold 32px Segoe UI";
+    ctx.fillStyle=palette.ink;
+    ctx.fillText(title,20,35,canvas.width-250);
+    ctx.fillStyle=palette.accent;
+    ctx.fillText("XA Charts",canvas.width-180,35,160);
+    ctx.font="21px Segoe UI";
+    ctx.fillStyle=palette.muted;
+    ctx.fillText(range+"   ·   "+summary,20,80,canvas.width-40);
+    ctx.textAlign="center";
+    for(const row of table.rows){
+      const y=108+row.rowIndex*height;
+      for(const cell of row.cells){
+        const i=cell.cellIndex, x=16+(i?left+(i-1)*width:0), w=i?width:left;
+        ctx.fillStyle=cell.style.backgroundColor || palette.strip;
+        ctx.fillRect(x,y,w-2,height-2);
+        ctx.fillStyle=cell.style.backgroundColor?"white":palette.ink;
+        ctx.font=cell.tagName==="TH"?"bold 20px Segoe UI":"20px Segoe UI";
+        ctx.fillText(cell.textContent,x+w/2,y+height/2,w-10);
+      }
+    }
+    ctx.fillStyle=palette.muted;
+    ctx.fillText(footer,canvas.width/2,canvas.height-28,canvas.width-40);
+    return encodePng(canvas);
+  }
+  return {table,png,footer};
+}
+
+function pairCalendar(x) {
+  const {app,c,el,field,input,select,btn,bar,read,store}=x;
+  const panel=el("details","","nxSeasons nxPairCalendar");
+  const venue=select(Object.keys(app().catalogs).sort(),c.venue);
+  const pair=input(c.pair ?? ""), choices=el("datalist");
+  choices.id="nxCalendarPairs";
+  pair.setAttribute("list",choices.id);
+  pair.autocomplete="off";
+  const frequency=select(["Daily","Weekly","Monthly"],read("returnStep","Monthly"));
+  const span=select([["12","12 months"],["24","2 years"],["36","3 years"],["60","5 years"],["120","10 years"]],read("returnSpan","12"));
+  const status=el("small"), output=el("div"), actions=el("div","","nxHeatActions");
+  status.setAttribute("role","status");
+  const products=()=>app().catalogs[venue.value] ?? [];
+  function fill(){
+    const symbols=products().map(m=>m.pair).sort();
+    choices.replaceChildren(...symbols.map(symbol=>new Option(symbol,symbol)));
+    if(!symbols.includes(pair.value))pair.value=symbols.includes("BTC-USD")?"BTC-USD":symbols[0] ?? "";
+  }
+  let request,cache;
+  function cancel(){
+    request?.abort();
+    request=null;
+    output.replaceChildren();
+    actions.replaceChildren();
+    status.textContent="";
+  }
+  x.dispose(cancel);
+  async function load(refresh=false){
+    cancel();
+    if(!panel.open)return;
+    const symbol=pair.value.trim().toUpperCase(), exchange=venue.value;
+    if(!products().some(p=>p.pair===symbol)){
+      status.textContent="Choose a listed pair for this exchange.";
+      return;
+    }
+    if(app().disabledVenues?.includes(exchange)){
+      status.textContent="Exchange disabled in Data.";
+      return;
+    }
+    pair.value=symbol;
+    const step=frequency.value, months=+span.value;
+    store("returnStep",step);
+    store("returnSpan",span.value);
+    const now=Math.floor(Date.now()/1000), day=86400;
+    const key=exchange+"/"+symbol+"/"+Math.floor(now/day);
+    const target=calendarWindow(now,step,months).start-day;
+    if(refresh || cache?.key!==key)cache={key,bars:new Map(),before:0};
+    const data=cache, owner=request=new AbortController();
+    const active=()=>request===owner && x.live() && panel.open;
+    let warning="";
+    try{
+      for(let page=0;page<48 && (!data.before || data.before>target);page++){
+        status.textContent="Loading "+symbol+" · "+data.bars.size+" daily candles";
+        const q=new URLSearchParams({venue:exchange,pair:symbol,interval:1440});
+        if(data.before){q.set("earlier","1");q.set("before",data.before);}
+        const response=await x.api("/api/candles?"+q,{signal:AbortSignal.any([owner.signal,AbortSignal.timeout(15000)])});
+        if(!active())return;
+        const bars=response.bars ?? response;
+        if(!Array.isArray(bars))throw Error("Unexpected daily history response.");
+        const next=bars.length?bars[0].time:response.nextBefore;
+        if(!next || (data.before && next>=data.before))break;
+        for(const b of bars)data.bars.set(b.time,b);
+        data.before=next;
+      }
+    }catch(e){
+      if(!active())return;
+      warning=" · History request failed. Refresh to retry.";
+    }
+    if(!active())return;
+    const result=returnCalendar([...data.bars.values()].sort((a,b)=>a.time-b.time),now,step,months);
+    const range=isoDay(result.start)+" – "+isoDay(result.end-day)+" UTC";
+    const summary=result.count+" returns · "+result.positive+" up · "+result.negative+" down · "+(result.count-result.positive-result.negative)+" flat";
+    status.textContent=range+" · "+summary+warning;
+    if(!result.count){
+      output.append(el("p","No complete periods with a previous close for this range."));
+      return;
+    }
+    const title=exchange+" · "+symbol+" · "+step+" returns";
+    const {table,png,footer}=calendarTable(x,result,title,range,summary);
+    const grid=el("div","","nxReturnGrid");
+    grid.append(table);
+    output.append(el("strong",title),grid,el("small",footer));
+    actions.append(...imageButton(x,png,"Copy Calendar PNG","XA-Charts-"+symbol+"-"+step+".png"));
+  }
+  const update=x.safe(()=>load());
+  panel.append(el("summary","Pair returns calendar · Daily, weekly, monthly"),
+    bar(field("Calendar exchange",venue),field("Pair",pair),choices,field("Returns",frequency),
+      field("History",span),btn("Refresh calendar",()=>load(true)),actions),status,output);
+  panel.ontoggle=x.safe(()=>{
+    if(!panel.open)return cancel();
+    fill();
+    return load();
+  });
+  venue.onchange=x.safe(()=>{fill();return load();});
+  pair.oninput=cancel;
+  pair.onchange=frequency.onchange=span.onchange=update;
+  return panel;
 }
 
 export async function screen(x) {
@@ -308,7 +520,7 @@ export async function screen(x) {
     direction: select(["Descending", "Ascending"]),
     size: select(["equal", ...metrics], "volume"),
     color: select(metrics, "change"),
-    map: input(true, "checkbox"),
+
     refresh: select(["Manual", "60 seconds", "5 minutes"]),
     formulas: el("textarea"),
   };
@@ -326,14 +538,64 @@ export async function screen(x) {
     direction,
     size,
     color,
-    map,
+
     refresh,
     formulas,
   } = controls;
   formulas.rows = 2;
   formulas.cols = 44;
   formulas.placeholder = "edge = tick / last * 100";
+  const checks = Object.fromEntries(Object.keys(views).map(k => [k,input(false,"checkbox")]));
+  const limit = select(limits.map(k => [k,k === "All" ? k : "Top " + k]));
+  const layout = select(layouts);
+  const filtered = input(false,"checkbox");
+  const side = select(heatSides);
+  const period = select(heatPeriods);
+  const custom = bar(field("Area",size),field("Color by",color),field("Movers",side),
+    el("small","Area uses absolute values. Color keeps the sign. Table filters apply only when checked."));
+  const actions = el("div","","nxHeatActions");
+  const toolbar = el("section","","nxHeatTools");
+  let redraw = () => {};
+  function options() {
+    return {selected:Object.keys(checks).filter(k => checks[k].checked),
+      period:period.value, limit:limit.value, side:side.value, layout:layout.value, filtered:filtered.checked};
+  }
+  function applyOptions(value) {
+    for (const [k,node] of Object.entries(checks)) node.checked = value.selected.includes(k);
+    limit.value = value.limit;
+    layout.value = value.layout;
+    filtered.checked = value.filtered;
+    period.value = value.period ?? "1 day";
+    side.value = value.side ?? "Both";
+    custom.hidden = !checks.custom.checked;
+  }
+  const savedMaps = read("heatmaps",null);
+  applyOptions(validMaps(savedMaps) ? savedMaps : initialMaps);
+  const savedFields = read("heatmapFields",null);
+  if (["equal",...metrics].includes(savedFields?.size)) size.value = savedFields.size;
+  if (metrics.includes(savedFields?.color)) color.value = savedFields.color;
+  function rememberMaps() {
+    store("heatmaps",options());
+    store("heatmapFields",{size:size.value,color:color.value});
+  }
+  const changed = x.safe(() => {
+    custom.hidden = !checks.custom.checked;
+    rememberMaps();
+    redraw();
+  });
+  function toggleAll(enabled) {
+    for (const node of Object.values(checks)) node.checked = enabled;
+    return changed();
+  }
+  toolbar.append(bar(el("strong","Heatmaps"),field("Period",period),
+    ...Object.entries(checks).map(([k,node]) => field(views[k],node)),
+    field("Show",limit),field("Layout",layout),field("Use table filters",filtered),
+    btn("Select All",()=>toggleAll(true)),btn("Clear All",()=>toggleAll(false)),actions),custom);
+  toolbar.addEventListener("change",changed);
+
   const settings = () => ({
+    maps: options(),
+    map: options().selected.length > 0,
     version: 1,
     ...Object.fromEntries(
       Object.entries(controls).map(([k, v]) => [
@@ -360,6 +622,7 @@ export async function screen(x) {
       spec?.version == null ? { version: 1, ...defaults, ...spec } : spec;
     validateScreen(data);
     fields(data.formulas, data);
+    applyOptions(data.maps ?? {...initialMaps, selected:data.map?["custom"]:[], filtered:true, limit:"All"});
     if (
       !universe().some(([id]) => id === data.venue) &&
       ![...venue.options].some((o) => o.value === data.venue)
@@ -369,6 +632,7 @@ export async function screen(x) {
       if (v.type === "checkbox") v.checked = data[key];
       else v.value = data[key];
     }
+    rememberMaps();
   }
   function save(key, data) {
     key = key.trim();
@@ -391,6 +655,8 @@ export async function screen(x) {
     list.value = name.value = key;
     summary.textContent = "Saved " + key;
   }
+  const history = new Map();
+  let historyEnd;
   let current = 0,
     controller,
     timer;
@@ -404,6 +670,8 @@ export async function screen(x) {
     const spec = frozen ?? settings(),
       lib = validateScreen(spec);
     cancel();
+    redraw = () => {};
+    actions.replaceChildren();
     const n = current,
       signal = (controller = new AbortController()).signal;
     const catalogs = app().catalogs,
@@ -472,6 +740,7 @@ export async function screen(x) {
       return {
         ...row,
         reasons,
+        estimated: d?.estimated,
         accepted: evaluate(expr, numeric, fields, "boolean"),
       };
     });
@@ -520,11 +789,11 @@ export async function screen(x) {
         Declining: totals.declines,
         Unchanged: totals.unchanged,
         "Missing change": totals.missing,
-        "Dated USD cap": totals.covered + " of " + assets.size + " assets",
+        "Table · Dated USD cap": totals.covered + " of " + assets.size + " assets",
       }),
     );
     if (totals.covered < assets.size)
-      body.append(el("small", "Partial coverage · Cap shares use only assets with dated supply and a USD price."));
+      body.append(el("small", "Table cap shares use dated supply and USD prices. The Market Cap heatmap also uses CoinPaprika."));
     if (unavailable.size)
       body.append(
         el("p", "Sources unavailable · " + [...unavailable].join(", ")),
@@ -546,7 +815,117 @@ export async function screen(x) {
         );
       body.append(reasons);
     }
-    if (spec.map && rows.length) body.append(tileMap(x, rows, spec, jump, cutoff));
+    const boards = el("div","","nxHeatBoards");
+    const status = el("small");
+    status.setAttribute("role","status");
+    body.append(status,boards);
+    const end = Math.floor(cutoff / 86400000) * 86400;
+    if (historyEnd !== end) {
+      history.clear();
+      historyEnd = end;
+    }
+    let caps, capTime, pending = false, loading;
+    const failed = new Set();
+    function enabled(row) {
+      return info.has(row.venue) && !app().disabledVenues?.includes(row.venue);
+    }
+    function loadHistory(missing) {
+      const job = loading = new AbortController();
+      const stop = AbortSignal.any([signal,job.signal]);
+      let cursor = 0, done = 0;
+      const progress = () => {
+        status.textContent = "Loading daily history · " + done + " of " + missing.length + " markets";
+      };
+      progress();
+      async function worker() {
+        while (!stop.aborted && cursor < missing.length) {
+          const row = missing[cursor++];
+          try {
+            const query = new URLSearchParams({venue:row.venue,pair:row.pair,interval:1440});
+            const data = await x.api("/api/candles?"+query,{
+              priority:"low",signal:AbortSignal.any([stop,AbortSignal.timeout(15000)])
+            });
+            if (stop.aborted) return;
+            history.set(row.key,heatHistory(data.bars ?? data,end));
+          } catch {
+            if (stop.aborted) return;
+            failed.add(row.key);
+          }
+          done++;
+          progress();
+        }
+      }
+      Promise.all(Array.from({length:Math.min(3,missing.length)},worker)).then(x.safe(() => {
+        if (stop.aborted || !x.live() || n !== current) return;
+        loading = null;
+        redraw();
+      }));
+    }
+    redraw = () => {
+      const opts = options(), panels = [];
+      let pool = opts.filtered ? rows : all;
+      const days = opts.period === "1 week" ? 7 : opts.period === "1 month" ? 30 : 1;
+      let range;
+      const caption = days === 1 ? "24h" : days+"d UTC";
+      boards.replaceChildren();
+      actions.replaceChildren();
+      if (days === 1 || !opts.selected.length) {
+        loading?.abort();
+        loading = null;
+        status.textContent = "";
+      } else {
+        if (loading) return;
+        const missingHistory = pool.filter(r => enabled(r) && !history.has(r.key) && !failed.has(r.key));
+        if (missingHistory.length) {
+          loadHistory(missingHistory);
+          return;
+        }
+        const total = pool.length;
+        pool = pool.flatMap(r => {
+          const window = enabled(r) && history.get(r.key)?.[days];
+          if (!window) return [];
+          const {row} = lib.run(stats(x,r.venue,r.pair,info.get(r.venue)?.get(r.pair),window));
+          return [{...row,estimated:window.estimated,_currentPrice:r.last}];
+        });
+        const date = seconds => new Date(seconds*1000).toISOString().slice(0,10);
+        range = date(end-days*86400)+" through "+date(end-86400)+" UTC";
+        status.textContent = range+" · "+
+          pool.length+" of "+total+" markets with complete price history · "+
+          pool.filter(r=>Number.isFinite(r.volume)).length+" with volume · "+
+          "Turnover estimated from daily closes when needed. Table filters use 24h data. Market cap is current.";
+      }
+      boards.dataset.layout = opts.layout;
+      const needsCaps = opts.selected.includes("cap") && pool.length && !caps;
+      if (needsCaps && !pending) {
+        pending = true;
+        x.api("/api/market-caps",{signal:AbortSignal.any([signal,AbortSignal.timeout(15000)])})
+          .then(result => { caps = result ?? {}; capTime = Date.now(); }, () => { caps = {}; })
+          .finally(x.safe(() => {
+            if (!signal.aborted && x.live() && n === current) redraw();
+          }));
+      }
+      for (const kind of opts.selected) {
+        if (kind === "cap" && needsCaps) {
+          boards.append(el("p","Loading market caps…"));
+          continue;
+        }
+        const config = rankMap(kind,pool,opts,{...spec,size:size.value,color:color.value},supplies,caps ?? {},capTime ?? cutoff);
+        config.period = caption;
+        config.range = range;
+        if (kind === "cap" && !Object.keys(caps ?? {}).length)
+          config.coverage += " · Online data unavailable. Check CoinPaprika in Data or import dated supplies.";
+        const {box,panel} = tileMap(x,config.rows,config,jump,cutoff);
+        boards.append(box);
+        if (panel) panels.push(panel);
+      }
+      if (needsCaps) actions.append(el("small","Waiting for market caps…"));
+      else if (panels.length) {
+        if (panels.length !== opts.selected.length) actions.append(el("small","Empty maps excluded"));
+        actions.append(...copyButton(x,panels,opts.layout,"Copy Selected PNG ("+panels.length+")"));
+      }
+    };
+    redraw();
+
     let count = 0;
     const more = btn("Show 100 more", page);
     function page() {
@@ -623,8 +1002,7 @@ export async function screen(x) {
     bar(
       field("Calculated columns", formulas),
       btn("Update fields", () => fields(formulas.value, settings())),
-      field("Area", size),
-      field("Color by", color),
+
       field("Refresh", refresh),
       el(
         "small",
@@ -676,10 +1054,12 @@ export async function screen(x) {
       bv,
       field("Sort by", sort),
       direction,
-      field("Heatmap", map),
+
       btn("Run screen", () => run(), true),
     ),
     advanced,
+    pairCalendar(x),
+    toolbar,
     body,
   );
   await run();

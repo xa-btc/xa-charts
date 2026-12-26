@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1] - 2026-12-26
+
+### Heatmaps and returns
+
+- Compare top gainers, top losers, trading volume and market cap in stacked or side-by-side heatmaps. Choose how many markets to show or build a custom view.
+- Review daily returns in the calendar. Weekly and monthly heatmap comparisons use the last 7 and 30 completed UTC days.
+
 ## [1.0.0] - 2026-12-25
 
 ### First release

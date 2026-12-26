@@ -1,3 +1,4 @@
+import { loadMarketCaps } from "./market-caps.js";
 import {edition, appPort, workspacePath, local, diagnostic, fixtureDestinations} from "./app-config.js";
 import {dataSources,referenceId} from "./data-sources.js";
 import {recoverCoinbaseTrades} from "./pine-coinbase-recovery.js";
@@ -1717,6 +1718,10 @@ async function route(req, res) {
     if (!/^[A-Z0-9.]{1,30}$/.test(base || "")) throw Error("Invalid comparison asset");
     const {groups,rates,sources,paths} = usdSnapshot(scanner.markets,Date.now(),15,scanner.fx,base);
     return {rows:groups.get(base)||[],rates,sources,paths,venues:[...spotVenues]};
+  }
+  if (method === "GET" && p === "/api/market-caps") {
+    if (!publicFeeds || !sources.enabled("CoinPaprika")) return {};
+    return sources.read("CoinPaprika", loadMarketCaps);
   }
   if (method === "GET" && p === "/api/market-day") {
     const venue=q.get("venue");

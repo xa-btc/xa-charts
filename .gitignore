@@ -229,6 +229,7 @@
 !/src/kraken-history.js
 !/src/launch.js
 !/src/library.js
+!/src/market-caps.js
 !/src/market-day.js
 !/src/market-decimals.js
 !/src/markets.js
@@ -467,6 +468,7 @@
 !/src/webhook-bars.js
 !/tests/chart-layouts.case.js
 !/tests/health.case.js
+!/tests/heatmaps.case.js
 !/tests/market-day.case.js
 !/tests/provider-matrix.case.js
 !/tests/volume-profile.case.js

@@ -187,6 +187,17 @@ footer #nextOpen:hover, footer #nextOpen[aria-expanded="true"] {
 #nextDesk .nxRatingBars i { position:absolute; left:7%; width:86%; min-height:2px; }
 #nextDesk .nxVotes { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr)); gap:2px 18px; margin-bottom:9px; }
 #nextDesk .nxVotes span { display:flex; justify-content:space-between; padding:3px; border-bottom:1px solid #263745; }
+#nextDesk .nxPairCalendar > .nxBar {margin-top:10px}
+#nextDesk .nxPairCalendar strong {display:block;margin:10px 0 6px}
+#nextDesk .nxReturnGrid {overflow:auto;max-height:60vh;margin-bottom:6px}
+#nextDesk .nxReturns {width:100%;border-collapse:separate;border-spacing:2px;font-variant-numeric:tabular-nums;direction:ltr}
+#nextDesk .nxReturns :is(th,td) {text-align:center;white-space:nowrap;padding:7px 6px;border:0;border-radius:3px}
+#nextDesk .nxReturns td[style] {color:white}
+#nextDesk .nxReturns td[title]:hover {outline:1px solid currentColor}
+#nextDesk .nxReturns th {position:sticky;background:var(--nx-surface,#172534);z-index:1}
+#nextDesk .nxReturns thead th {top:0}
+#nextDesk .nxReturns tbody th {left:0;top:auto}
+#nextDesk .nxReturns thead th:first-child {left:0;z-index:2}
 #nextDesk .nxSeasonGrid { overflow: auto; max-height: min(42vh, 340px); margin-bottom: 5px; }
 #nextDesk .nxSeasonGrid :is(td,th) { padding: 4px 6px; text-align: right; }
 #nextDesk .nxSeasonGrid th { top: 0; }
@@ -279,6 +290,20 @@ footer #nextOpen:hover, footer #nextOpen[aria-expanded="true"] {
 #nextDesk .nxMessage:empty {
   display: none;
 }
+#nextDesk .nxHeatTools {margin:8px 0;padding:10px 12px;border:1px solid var(--nx-line,#243544);border-radius:8px}
+#nextDesk .nxHeatTools .nxBar {align-items:center;gap:8px 14px;margin:0}
+#nextDesk .nxHeatTools .nxBar[hidden] {display:none}
+#nextDesk .nxHeatTools .nxBar + .nxBar {margin-top:10px}
+#nextDesk .nxHeatTools label {flex-direction:row;align-items:center;gap:6px;color:inherit;cursor:pointer;font-size:12px}
+#nextDesk .nxHeatTools label input[type=checkbox] {order:-1;margin:0}
+#nextDesk .nxHeatTools label:has(:checked) {color:var(--nx-accent,#72deb1)}
+#nextDesk .nxHeatActions {display:flex;align-items:center;gap:8px;margin-inline-start:auto;flex-wrap:wrap}
+#nextDesk .nxHeatBoards {display:grid;gap:10px;grid-template-columns:minmax(0,1fr);container-type:inline-size}
+#nextDesk .nxHeatBoards:not([data-layout="Stacked"]):has(> :nth-child(2)) {grid-template-columns:repeat(2,minmax(0,1fr))}
+#nextDesk .nxHeatBoards > :last-child:nth-child(odd) {grid-column:1/-1}
+@container (max-width: 950px) {
+  #nextDesk .nxHeatBoards[data-layout="Automatic"] > * {grid-column:1/-1}
+}
 #nextDesk .nxHeatMap {background:#080d11;color:#dce4e9;border-radius:8px;overflow:hidden;margin:10px 0}
 #nextDesk .nxHeatHead,#nextDesk .nxHeatDetail {display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:7px 11px;color:#aabac7;font-size:12px}
 #nextDesk .nxHeatHead strong {color:#fff;font-size:13px}
@@ -302,6 +327,11 @@ footer #nextOpen:hover, footer #nextOpen[aria-expanded="true"] {
 }
 @container (min-width: 62px) and (min-height: 64px) {
   #nextDesk .nxTreemap .nxHeatValue {display:block;font-size:min(24px,18cqh,calc(90cqw / var(--letters)));margin-top:2cqh;font-variant-numeric:tabular-nums;font-weight:500}
+}
+@container (min-width: 80px) and (min-height: 100px) {
+  #nextDesk .nxTreemap button:has(.nxHeatChange) .nxCoin {font-size:min(30px,15cqmin)}
+  #nextDesk .nxTreemap button:has(.nxHeatChange) strong {font-size:min(27px,17cqh,calc(90cqw / var(--letters)));margin-top:2cqh}
+  #nextDesk .nxTreemap .nxHeatChange {display:block;font-size:min(20px,14cqh,calc(90cqw / var(--letters)));margin-top:2cqh;font-weight:500}
 }
 #nextDesk .nxBar textarea {resize:vertical;min-width:235px}
 #nextDesk .nxPreview {

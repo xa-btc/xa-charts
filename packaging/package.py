@@ -23,7 +23,7 @@ NODE_SHA = 'b1ace379282a421fdd144e7b4b6870bec23daba268f8919e3405b307d7c5500e'
 LICENSE = re.compile('license|licence|copying|notice|copyright', re.I)
 SECRET = re.compile(rb'(?i)[a-z]:[/\\](?:Users[/\\]|\.AI)|gh[pousr]_[a-z0-9]{22,}|BEGIN [A-Z ]*PRIVATE KEY|discord(?:app)?\.com/api/webhooks/[0-9]|github_pat_[A-Za-z0-9_]{40,}|AKIA[A-Z0-9]{16}')
 PRIVATE = re.compile(r'(?i)(^|/)(data|backups|\.runtime|xapr|\.env[^/]*|checks|logs|temp|\.git|\.ssh|staging|operator|target|dist)(/|$)|\.(sqlite.*|log|pem|key|cmd|ps1|pfx|lnk|db)$')
-TESTS = {'tests/'+name+'.case.js' for name in ('chart-layouts','health','market-day','provider-matrix','volume-profile')}
+TESTS = {'tests/'+name+'.case.js' for name in ('chart-layouts','health','heatmaps','market-day','provider-matrix','volume-profile')}
 OLD_NAME = re.compile(rb'(?i)\bxa[ _-]?charts[ _-]+(?:new|future)\b')
 
 

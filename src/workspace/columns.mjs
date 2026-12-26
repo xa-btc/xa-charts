@@ -251,3 +251,96 @@ export function treemap(rows, field) {
   layout(0, items.length, 0, 0, 1, 1);
   return { cells, missing };
 }
+
+export const heatViews = {
+  gainers: "Top Gainers", losers: "Top Losers", volume: "Highest Volume",
+  cap: "Market Cap", custom: "Custom",
+};
+export const heatLimits = ["10", "25", "50", "100", "All"];
+export const heatLayouts = ["Automatic", "Stacked", "Side by side"];
+export const heatSides = ["Both", "Gainers", "Losers"];
+export const heatPeriods = ["1 day", "1 week", "1 month"];
+
+// Use the same UTC boundary across markets, even if a scan crosses midnight.
+export function heatHistory(bars, end) {
+  const day = 86400, daily = new Map(), result = {};
+  for (const bar of bars) {
+    if (bar.time < end && bar.time >= end-30*day && bar.time % day === 0)
+      daily.set(bar.time,bar);
+  }
+  let volume = 0, estimated = false;
+  const last = daily.get(end-day)?.close;
+  if (!Number.isFinite(last) || last <= 0) return result;
+  for (let i=1; i<=30; i++) {
+    const bar = daily.get(end-i*day);
+    if (!bar || !Number.isFinite(bar.close) || bar.close <= 0) break;
+    if (Number.isFinite(bar.quoteVolume) && bar.quoteVolume >= 0) volume += bar.quoteVolume;
+    else if (Number.isFinite(bar.volume) && bar.volume >= 0) {
+      volume += bar.volume * bar.close;
+      estimated = true;
+    } else volume = NaN;
+    if ((i===7 || i===30) && Number.isFinite(bar.open) && bar.open > 0)
+      result[i] = {open:bar.open,last,volume:Number.isFinite(volume)?volume:null,estimated,time:end*1000};
+  }
+  return result;
+}
+
+export const initialMaps = { period:"1 day", side: "Both", selected: ["gainers", "losers"], limit: "50", filtered: false, layout: "Automatic" };
+
+export function validMaps(m) {
+  return Array.isArray(m?.selected) && m.selected.every(k => typeof k === "string" && Object.hasOwn(heatViews,k))
+    && new Set(m.selected).size === m.selected.length && heatLimits.includes(m.limit)
+    && (m.period === undefined || heatPeriods.includes(m.period))
+    && (m.side === undefined || heatSides.includes(m.side))
+    && heatLayouts.includes(m.layout) && typeof m.filtered === "boolean";
+}
+
+export function rankMap(kind, rows, options, spec, supplies, caps, cutoff) {
+  const count = options.limit === "All" ? Infinity : +options.limit;
+  const title = heatViews[kind];
+  if (kind === "custom") {
+    const side = options.side ?? "Both";
+    const pool = rows.filter(r => side === "Both" || (side === "Gainers" ? r.change > 0 : r.change < 0));
+    // Use a separate magnitude so formulas and color keep their original sign.
+    const weighted = pool.map(row => {
+      const raw = spec.size === "equal" ? 1 : row[spec.size];
+      return {...row, _area: Number.isFinite(raw) ? Math.abs(raw) : 0};
+    });
+    const eligible = weighted.filter(r => r._area > 0);
+    const order = spec.size === "equal" ? byValue(spec.sort, spec.direction === "Ascending" ? 1 : -1) : byValue("_area");
+    const signed = ["change","amount"].includes(spec.size) || weighted.some(r => r[spec.size] < 0);
+    return { title: title + " · " + side, size: "_area", color: spec.color,
+      area: signed ? "|" + spec.size + "|" : spec.size,
+      rows: eligible.sort(order).slice(0,count), excluded: weighted.filter(r => !r._area) };
+  }
+  if (kind === "volume" && new Set(rows.map(r => r.pair.split("-").at(-1))).size > 1)
+    return {title, size:"volume", color:"change", rows:[], coverage:"Choose one quote currency to compare turnover."};
+  const ranked = [];
+  const assets = new Map();
+  for (const row of rows) {
+    let weight, source;
+    if (kind === "cap") {
+      const asset = row.pair.split("-")[0], supply = supplies.get(asset);
+      const price = Object.hasOwn(row,"_currentPrice") ? row._currentPrice : row.last;
+      const local = row.pair.endsWith("-USD") && supply?.supply > 0 && price > 0;
+      const remote = caps[asset];
+      if (local) {
+        weight = supply.supply * price;
+        source = "Dated supply";
+      } else if (remote?.time <= cutoff && cutoff - remote.time < 86400000) {
+        weight = remote.usd;
+        source = "CoinPaprika";
+      }
+      const previous = assets.get(asset);
+      if (previous && (!local || previous.source === "Dated supply")) continue;
+      if (Number.isFinite(weight) && weight > 0) assets.set(asset,{ ...row, weight, source });
+      continue;
+    }
+    weight = kind === "volume" ? row.volume : kind === "losers" ? -row.change : row.change;
+    if (Number.isFinite(weight) && weight > 0) ranked.push({ ...row, weight });
+  }
+  if (kind === "cap") ranked.push(...assets.values());
+  const area = {gainers:"Gain %", losers:"Loss %", volume:"Volume", cap:"Market cap (USD)"}[kind];
+  return { title, size:"weight", area, color:"change", rows: ranked.sort(byValue("weight")).slice(0,count),
+    coverage: kind === "cap" ? ranked.length + " of " + new Set(rows.map(r => r.pair.split("-")[0])).size + " assets · Dated supply / CoinPaprika" : "" };
+}
