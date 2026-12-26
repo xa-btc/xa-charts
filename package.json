@@ -1,0 +1,30 @@
+{
+  "name": "xa-charts",
+  "version": "1.0.0",
+  "license": "AGPL-3.0-or-later",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test \"tests/*.case.js\"",
+    "restore:pine": "node --env-file-if-exists=.env scripts/import-library.js --restore",
+    "import:editions": "node --env-file-if-exists=.env scripts/import-editions.js",
+    "postinstall": "node src/prepare-pine.js",
+    "audit:pine": "node --env-file-if-exists=.env scripts/audit-pine.js",
+    "audit:publications": "node --env-file-if-exists=.env scripts/audit-publications.js",
+    "verify:pine": "node --env-file-if-exists=.env scripts/verify-pine-market.js",
+    "replay:pine": "node --env-file-if-exists=.env scripts/replay-pine.js",
+    "setup:intrabar": "node --env-file-if-exists=.env scripts/setup-intrabar.js"
+  },
+  "engines": {
+    "node": ">=24 <26 || >=26.15.1"
+  },
+  "dependencies": {
+    "acorn": "8.19.0",
+    "csv-parse": "7.0.3",
+    "decimal.js": "10.6.0",
+    "fast-xml-parser": "5.12.1",
+    "lightweight-charts": "5.3.0",
+    "pinets": "0.13.1"
+  }
+}

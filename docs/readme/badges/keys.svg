@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="184" height="34" viewBox="0 -3 184 34" role="img" aria-label="API keys required · No">
+  <title>API keys required · No</title>
+  <rect width="184" height="28" rx="6" fill="#243447"/>
+  <path d="M140 0h38q6 0 6 6v16q0 6-6 6h-38Z" fill="#08765a"/>
+  <g fill="white" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="13.5" font-weight="600">
+    <text x="70" y="19">API keys required</text>
+    <text x="162" y="19">No</text>
+  </g>
+</svg>

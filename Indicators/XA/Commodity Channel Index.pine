@@ -1,0 +1,10 @@
+//@version=6
+indicator("XA Commodity Channel Index", overlay=false)
+n=input.int(20,"Length",minval=2)
+value=ta.cci(hlc3,n)
+smooth=input.int(5,"Signal length",minval=1)
+signal=ta.ema(value,smooth)
+alertcondition(ta.crossover(value,signal),"Cross above signal","XA Commodity Channel Index crossed above its signal")
+alertcondition(ta.crossunder(value,signal),"Cross below signal","XA Commodity Channel Index crossed below its signal")
+plot(value, "Commodity Channel Index", color=#21D5A1, linewidth=2)
+plot(signal, "Signal", color=#F8AE54, linewidth=2)

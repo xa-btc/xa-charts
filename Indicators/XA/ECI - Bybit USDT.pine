@@ -1,0 +1,36 @@
+// ########################################################################## 
+// ##### BYBIT CANDLE COMPARE INDICATOR (UNCHECK VALUES IN STATUS LINE) ##### 
+// ########################################################################## 
+
+// Don't get rekt trading like a newb when other exchanges are trading lower. -XA-
+
+//@version=5
+// Exchange Comparison Indicator - Candles
+indicator("ECI - Bybit USDT", shorttitle="ECI - Bybit", overlay=true)
+
+// Extract the base currency from the current symbol
+baseCurrency = syminfo.basecurrency
+
+// Define the pairs for Bybit
+bybitSymbol = baseCurrency + "USDT"
+
+// Fetch the OHLC data from each exchange
+getOhlcData(exchangeSymbol) =>
+    o = request.security(exchangeSymbol, timeframe.period, open)
+    h = request.security(exchangeSymbol, timeframe.period, high)
+    l = request.security(exchangeSymbol, timeframe.period, low)
+    c = request.security(exchangeSymbol, timeframe.period, close)
+    [o, h, l, c]
+
+[bybitOpen, bybitHigh, bybitLow, bybitClose] = getOhlcData("BYBIT:" + bybitSymbol)
+
+// Plotting the candles for each exchange
+plotcandle(bybitOpen, bybitHigh, bybitLow, bybitClose, color=color.new(color.gray, 100), bordercolor=color.new(color.gray, 60), wickcolor=color.new(color.gray, 60))
+
+// Create a dynamic horizontal line for the current price
+var line currentPriceLine = na
+if na(currentPriceLine)
+    currentPriceLine := line.new(x1=na, y1=bybitClose, x2=na, y2=bybitClose, width=1, color=color.new(color.gray, 75), extend=extend.both)
+else
+    line.set_y1(currentPriceLine, bybitClose)
+    line.set_y2(currentPriceLine, bybitClose)

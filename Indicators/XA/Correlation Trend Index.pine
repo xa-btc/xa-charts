@@ -1,0 +1,10 @@
+//@version=6
+indicator("XA Correlation Trend Index", overlay=false)
+n=input.int(20,"Length",minval=2)
+value=ta.correlation(close,bar_index,n)
+smooth=input.int(5,"Signal length",minval=1)
+signal=ta.ema(value,smooth)
+alertcondition(ta.crossover(value,signal),"Cross above signal","XA Correlation Trend Index crossed above its signal")
+alertcondition(ta.crossunder(value,signal),"Cross below signal","XA Correlation Trend Index crossed below its signal")
+plot(value, "Correlation Trend Index", color=#21D5A1, linewidth=2)
+plot(signal, "Signal", color=#F8AE54, linewidth=2)

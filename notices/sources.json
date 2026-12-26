@@ -1,0 +1,104 @@
+[
+  {
+    "packages": [
+      "profiling"
+    ],
+    "file": "aclysma_profiling_8271551172eb6fa4cba47369aedd93790c623df9_LICENSE-APACHE",
+    "source": "https://github.com/aclysma/profiling/blob/8271551172eb6fa4cba47369aedd93790c623df9/LICENSE-APACHE",
+    "sha256": "10d30a673cd5e9349bdc02aeb48f14b3386d27d0da32df8f0a555d4aa16aa551"
+  },
+  {
+    "packages": [
+      "profiling"
+    ],
+    "file": "aclysma_profiling_8271551172eb6fa4cba47369aedd93790c623df9_LICENSE-MIT",
+    "source": "https://github.com/aclysma/profiling/blob/8271551172eb6fa4cba47369aedd93790c623df9/LICENSE-MIT",
+    "sha256": "c8167fdeeed46d3f244d3f85c5bf998ce889343691c32be2c61a8bc4b5c08333"
+  },
+  {
+    "packages": [
+      "gl_generator"
+    ],
+    "file": "brendanzab_gl-rs_ea503e8d5fb6d73c6030e6191ce738cd3bf3433e_LICENSE",
+    "source": "https://github.com/brendanzab/gl-rs/blob/ea503e8d5fb6d73c6030e6191ce738cd3bf3433e/LICENSE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+    "packages": [
+      "khronos_api"
+    ],
+    "file": "brendanzab_gl-rs_f150967b1c44ae888e6676f93f639ebc82771bdc_LICENSE",
+    "source": "https://github.com/brendanzab/gl-rs/blob/f150967b1c44ae888e6676f93f639ebc82771bdc/LICENSE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+    "packages": [
+      "clipboard-win"
+    ],
+    "file": "DoumanAsh_clipboard-win_a71229f8eab05000491982a0e6b4b3e66b3e0c6c_LICENSE",
+    "source": "https://github.com/DoumanAsh/clipboard-win/blob/a71229f8eab05000491982a0e6b4b3e66b3e0c6c/LICENSE",
+    "sha256": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566"
+  },
+  {
+    "packages": [
+      "ecolor",
+      "eframe",
+      "egui",
+      "egui-winit",
+      "egui_glow",
+      "emath",
+      "epaint",
+      "epaint_default_fonts"
+    ],
+    "file": "emilk_egui_1669e52a7ccfc3489c1b0999b9ed48894a0b3887_LICENSE-APACHE",
+    "source": "https://github.com/emilk/egui/blob/1669e52a7ccfc3489c1b0999b9ed48894a0b3887/LICENSE-APACHE",
+    "sha256": "8173d5c29b4f956d532781d2b86e4e30f83e6b7878dce18c919451d6ba707c90"
+  },
+  {
+    "packages": [
+      "ecolor",
+      "eframe",
+      "egui",
+      "egui-winit",
+      "egui_glow",
+      "emath",
+      "epaint",
+      "epaint_default_fonts"
+    ],
+    "file": "emilk_egui_1669e52a7ccfc3489c1b0999b9ed48894a0b3887_LICENSE-MIT",
+    "source": "https://github.com/emilk/egui/blob/1669e52a7ccfc3489c1b0999b9ed48894a0b3887/LICENSE-MIT",
+    "sha256": "95ca92f5f8ea5231f1580b3a2a799e8260af3114b900e1def5355a7f44bcf60c"
+  },
+  {
+    "packages": [
+      "@nodable/entities"
+    ],
+    "file": "nodable_val-parsers_ac48e7ea591da372be023a481875c747535812b3_LICENSE",
+    "source": "https://github.com/nodable/val-parsers/blob/ac48e7ea591da372be023a481875c747535812b3/LICENSE",
+    "sha256": "750cb3fb6362804957ef52caaf9b5c824015be44d494637330d7cd8834d31d40"
+  },
+  {
+    "packages": [
+      "fancy-canvas"
+    ],
+    "file": "tradingview_fancy-canvas_7ece7601f05b624496f485cee65789ad691427df_LICENSE",
+    "source": "https://github.com/tradingview/fancy-canvas/blob/7ece7601f05b624496f485cee65789ad691427df/LICENSE",
+    "sha256": "52d2ba0c8f8f4532bd524358d679693ff3dd9e40c56fe0c0c63061ed0733aa18"
+  },
+  {
+    "packages": [
+      "lightweight-charts"
+    ],
+    "file": "tradingview_lightweight-charts_0bad38a070220e6315aa779bb80483fe97cf6d1b_NOTICE",
+    "source": "https://github.com/tradingview/lightweight-charts/blob/0bad38a070220e6315aa779bb80483fe97cf6d1b/NOTICE",
+    "sha256": "f76c6afab94884448f0426e30d6e9d555ca7247894cd3484e477d2f87513036e"
+  },
+  {
+    "packages": [
+      "khronos_api"
+    ],
+    "file": "google_angle_7403dd2cd3764fe96660fe09892e764e9ae1dbca_LICENSE",
+    "source": "https://github.com/google/angle/blob/7403dd2cd3764fe96660fe09892e764e9ae1dbca/LICENSE",
+    "sha256": "bf4da21bd20bcfb5b60b7ecc67fa864a79be049e21d6178076887f178dd6c71a"
+  }
+]

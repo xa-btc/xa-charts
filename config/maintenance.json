@@ -1,0 +1,21 @@
+{
+  "id": "xa-charts",
+  "profile": "node",
+  "storage": "project",
+  "versionSource": "package.json#version",
+  "mirrors": ["package-lock.json#version"],
+  "channels": ["dev", "alpha", "beta", "rc", "stable"],
+  "preOne": "minor for features, patch for fixes",
+  "numericOnly": true,
+  "commands": {
+    "build": ["{python}", "scripts/build.py", "--no-pause"],
+    "test": ["node", "--test", "tests/*.case.js"],
+    "validate": ["{python}", "scripts/versions.py"]
+  },
+  "public": [],
+  "protected": ["xapr", "data", "Indicators", ".runtime", "checks", "runtime", "scripts/operator"],
+  "moves": {},
+  "disposable": [],
+  "archive": {"pins": [], "retentionDays": {"dev": 14, "alpha": 14, "beta": 90, "rc": 90}},
+  "resources": []
+}

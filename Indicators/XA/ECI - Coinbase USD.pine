@@ -1,0 +1,36 @@
+// ############################################################################# 
+// ##### COINBASE CANDLE COMPARE INDICATOR (UNCHECK VALUES IN STATUS LINE) #####
+// ############################################################################# 
+
+// Don't get rekt trading like a newb when other exchanges are trading lower. -XA-
+
+//@version=5
+// Exchange Comparison Indicator - Candles
+indicator("ECI - Coinbase USD", shorttitle="ECI - Coinbase", overlay=true)
+
+// Extract the base currency from the current symbol
+baseCurrency = syminfo.basecurrency
+
+// Define the pairs for Coinbase
+coinbaseSymbol = baseCurrency + "USD"
+
+// Fetch the OHLC data from each exchange
+getOhlcData(exchangeSymbol) =>
+    o = request.security(exchangeSymbol, timeframe.period, open)
+    h = request.security(exchangeSymbol, timeframe.period, high)
+    l = request.security(exchangeSymbol, timeframe.period, low)
+    c = request.security(exchangeSymbol, timeframe.period, close)
+    [o, h, l, c]
+
+[coinbaseOpen, coinbaseHigh, coinbaseLow, coinbaseClose] = getOhlcData("COINBASE:" + coinbaseSymbol)
+
+// Plotting the candles for each exchange
+plotcandle(coinbaseOpen, coinbaseHigh, coinbaseLow, coinbaseClose, color=color.new(color.fuchsia, 100), bordercolor=color.new(color.fuchsia, 60), wickcolor=color.new(color.fuchsia, 60))
+
+// Create a dynamic horizontal line for the current price
+var line currentPriceLine = na
+if na(currentPriceLine)
+    currentPriceLine := line.new(x1=na, y1=coinbaseClose, x2=na, y2=coinbaseClose, width=1, color=color.new(color.fuchsia, 75), extend=extend.both)
+else
+    line.set_y1(currentPriceLine, coinbaseClose)
+    line.set_y2(currentPriceLine, coinbaseClose)

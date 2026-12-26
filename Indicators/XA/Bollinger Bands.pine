@@ -1,0 +1,11 @@
+//@version=6
+indicator("XA Bollinger Bands", overlay=true)
+n=input.int(20,"Length",minval=2)
+k=input.float(2.0,"Width multiplier",minval=0.1)
+mid=ta.sma(close,n)
+width=k*ta.stdev(close,n)
+alertcondition(ta.crossover(close,mid[1]+width[1]),"Upper breakout","Close above prior upper band")
+alertcondition(ta.crossunder(close,mid[1]-width[1]),"Lower breakout","Close below prior lower band")
+plot(mid, "Basis", color=#21D5A1, linewidth=2)
+plot(mid+width, "Upper", color=#F8AE54, linewidth=2)
+plot(mid-width, "Lower", color=#8C91FA, linewidth=2)

@@ -1,0 +1,36 @@
+// ########################################################################### 
+// ##### COINEX CANDLE COMPARE INDICATOR (UNCHECK VALUES IN STATUS LINE) #####
+// ########################################################################### 
+
+// Don't get rekt trading like a newb when other exchanges are trading lower. -XA-
+
+//@version=5
+// Exchange Comparison Indicator - Candles
+indicator("ECI - Coinex USDT", shorttitle="ECI - Coinex", overlay=true)
+
+// Extract the base currency from the current symbol
+baseCurrency = syminfo.basecurrency
+
+// Define the pairs for Coinex
+coinexSymbol = baseCurrency + "USDT"
+
+// Fetch the OHLC data from each exchange
+getOhlcData(exchangeSymbol) =>
+    o = request.security(exchangeSymbol, timeframe.period, open)
+    h = request.security(exchangeSymbol, timeframe.period, high)
+    l = request.security(exchangeSymbol, timeframe.period, low)
+    c = request.security(exchangeSymbol, timeframe.period, close)
+    [o, h, l, c]
+
+[coinexOpen, coinexHigh, coinexLow, coinexClose] = getOhlcData("COINEX:" + coinexSymbol)
+
+// Plotting the candles for each exchange
+plotcandle(coinexOpen, coinexHigh, coinexLow, coinexClose, color=color.rgb(149, 78, 137, 100), bordercolor=color.rgb(149, 78, 137, 40), wickcolor=color.rgb(149, 78, 137, 40))
+
+// Create a dynamic horizontal line for the current price
+var line currentPriceLine = na
+if na(currentPriceLine)
+    currentPriceLine := line.new(x1=na, y1=coinexClose, x2=na, y2=coinexClose, width=1, color=color.new(color.red, 75), extend=extend.both)
+else
+    line.set_y1(currentPriceLine, coinexClose)
+    line.set_y2(currentPriceLine, coinexClose)

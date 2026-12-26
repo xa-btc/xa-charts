@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="icon" type="image/png" href="/xa.png" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pine studio · XA Charts</title>
+    <link rel="stylesheet" href="/style.css" />
+    <style>
+      #studio {
+        flex: 1;
+        min-width: 0;
+      }
+      .editor {
+        width: min(390px, 36vw);
+        padding: 12px;
+        display: flex;
+        gap: 8px;
+      }
+      .editor select {
+        width: 100%;
+      }
+      .editor textarea {
+        flex: 1;
+        resize: none;
+        color: #dae7f4;
+        background: #0f1620;
+        border: 1px solid #33414f;
+        font:
+          12px/1.55 Consolas,
+          monospace;
+        padding: 9px;
+      }
+      .editor label {
+        font-size: 12px;
+        color: #a5b8c8;
+      }
+      .editor {overflow-y:auto}
+      .editor > details, #layers, #message {flex-shrink:0}
+      .editor textarea {min-height:110px}
+      #coverage:empty {display:none}
+      #closeComparison {font-size:12px;max-height:20vh;overflow:auto;overflow-wrap:anywhere;line-height:1.5}
+      #closeComparison small {display:block;color:var(--muted)}
+      #plotCoverage {max-height:24vh;overflow:auto;overflow-wrap:anywhere}
+      #plotCoverage div {padding:5px 0;border-bottom:1px solid var(--line)}
+      #plotCoverage small {display:block;line-height:1.5}
+      #plotCoverage .problem {color:#ffb49f}
+      #plotCoverage button {margin:4px 6px 0 0}
+      #chartProblem {font-size:12px;line-height:1.5;overflow-wrap:anywhere;flex-shrink:0;color:#ffb49f}
+      #chartProblem button {margin:5px 6px 0 0}
+      #marketData {font-size:12px}
+      #marketData summary {cursor:pointer}
+      #marketData[data-issues] summary, #marketRows .problem {color:#ffb49f}
+      #marketRows {max-height:20vh;overflow:auto;overflow-wrap:anywhere}
+      #marketRows div {padding:6px 0;border-bottom:1px solid var(--line)}
+      #marketRows small {display:block;color:var(--muted);line-height:1.5}
+      #marketData button {margin-top:5px}
+      #message {
+        max-height: 80px;
+        overflow: auto;
+      }
+      #layers {
+        max-height: 110px;
+        overflow: auto;
+      }
+      #nextInputs fieldset {
+        display: grid;
+        gap: 6px;
+        max-height: 28vh;
+        overflow: auto;
+      }
+      @media (max-width: 650px) {
+        #studio {
+          min-height: 40vh;
+        }
+        .editor {
+          width: 100%;
+          height: 46vh;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand"><img src="/xa.png" width="32" height="32" alt="" /> Pine studio</div>
+      <span class="workspace" id="market"></span><span class="spacer"></span
+        ><button id="earlier" disabled>Earlier bars</button><small id="candleStatus" role="status"></small><a href="/">Market workspace</a>
+    </header>
+    <main>
+      <section id="studio"></section>
+      <aside class="editor">
+        <section id="chartProblem" hidden aria-label="Chart data">
+          <div id="chartReason" role="status"></div>
+          <button type="button" id="retryChart">Retry chart</button>
+          <button type="button" id="chartFeeds">Data sources</button>
+        </section>
+        <label for="filter">Indicator library</label
+        ><input id="filter" placeholder="Search scripts" /><select
+          id="library"
+          aria-label="Search results"
+        ></select
+        ><button id="moreScripts" hidden>Show more scripts</button><button id="load">Load source</button
+        ><label for="source">Pine Script</label
+        ><textarea id="source" spellcheck="false"></textarea
+        ><details id="nextInputs">
+          <summary>Inputs for next layer</summary>
+          <fieldset aria-label="Inputs for next layer" id="nextInputFields"></fieldset>
+          <button id="nextShared" hidden>Use shared inputs</button>
+        </details>
+        <button id="run" class="accent" disabled>Add to chart</button>
+        <details>
+          <summary>Import or save Pine source</summary>
+          <label for="import">Open a local .pine file<input id="import" type="file" accept=".pine,text/plain" /></label><label
+            for="name"
+            >Workspace copy name</label
+          ><input id="name" maxlength="120" /><label
+            ><input id="creditSelection" type="checkbox" /> Credit the selected
+            library publication</label
+          ><button id="save">Save copy</button>
+          <label for="indicatorPublication">TradingView indicator or strategy URL</label>
+          <input id="indicatorPublication" type="url" placeholder="https://www.tradingview.com/script/…">
+          <button id="importPublication" disabled>Import published copy</button>
+        </details>
+        <small id="coverage"></small>
+        <details id="marketData" hidden>
+          <summary id="marketSummary">Market data</summary>
+          <div id="marketRows"></div>
+          <button type="button" id="manageFeeds">Data sources</button>
+          <button type="button" id="retryMarkets" hidden>Retry market data</button>
+        </details>
+        <div id="matchingSavedCopies" aria-label="Matching saved source copies" role="group" hidden></div>
+        <div id="missingLibraries" hidden>
+          <label for="missingImport">Missing Pine import</label><select id="missingImport"></select>
+          <label id="savedLibraryLabel" hidden>Reuse a workspace library<select id="savedLibrary"></select></label>
+          <label for="libraryFile">Source for the selected author and version<input id="libraryFile" type="file" accept=".pine,text/plain" /></label>
+          <label for="libraryPublication">Open library publication URL</label><input id="libraryPublication" type="url" placeholder="https://www.tradingview.com/script/…" />
+          <button id="attachLibrary" disabled>Save copy with library</button>
+        </div>
+        <button id="checkPublication" hidden>Check publisher source</button>
+        <small id="publicationStatus" role="status"></small>
+        <a id="velaSourceLink" target="_blank" rel="noopener noreferrer" hidden>Open source in Vela</a>
+        <div id="linkedEdition" hidden>
+          <a id="editionLink" target="_blank" rel="noopener noreferrer">TradingView edition linked by LuxAlgo</a>
+          <button id="importEdition">Import edition as a workspace copy</button>
+        </div>
+        <div id="message" role="status"></div>
+        <div id="layers"></div>
+      </aside>
+    </main>
+    <footer>
+      <span>PineTS</span>
+      <span class="tvDisclaimer" data-version="{{XA_VERSION}}">XA Charts v{{XA_VERSION}} is not affiliated with <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer">TradingView</a>.</span>
+      <button id="chartCredit" popovertarget="chartNotice" aria-label="Chart attribution" title="Chart attribution">i</button>
+      <div id="chartNotice" popover>TradingView Lightweight Charts™<br>Copyright (с) 2025 TradingView, Inc. <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer">https://www.tradingview.com/</a></div>
+    </footer>
+    <dialog id="modal" aria-labelledby="feedTitle">
+      <div class="dialoghead"><h2 id="feedTitle">Data sources</h2><button type="button" id="closeFeeds" aria-label="Close data sources">×</button></div>
+      <div id="sourceContent"></div>
+    </dialog>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

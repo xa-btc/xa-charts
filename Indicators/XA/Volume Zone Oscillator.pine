@@ -1,0 +1,11 @@
+//@version=6
+indicator("XA Volume Zone Oscillator", overlay=false)
+n=input.int(14,"Length",minval=2)
+v=ta.ema(volume,n)
+value=v>0 ? 100*ta.ema(math.sign(ta.change(close))*volume,n)/v : 0
+smooth=input.int(5,"Signal length",minval=1)
+signal=ta.ema(value,smooth)
+alertcondition(ta.crossover(value,signal),"Cross above signal","XA Volume Zone Oscillator crossed above its signal")
+alertcondition(ta.crossunder(value,signal),"Cross below signal","XA Volume Zone Oscillator crossed below its signal")
+plot(value, "Volume Zone Oscillator", color=#21D5A1, linewidth=2)
+plot(signal, "Signal", color=#F8AE54, linewidth=2)

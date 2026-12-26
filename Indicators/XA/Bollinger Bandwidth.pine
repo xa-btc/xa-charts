@@ -1,0 +1,11 @@
+//@version=6
+indicator("XA Bollinger Bandwidth", overlay=false)
+n=input.int(20,"Length",minval=2)
+mid=ta.sma(close,n)
+value=mid!=0 ? 400*ta.stdev(close,n)/mid : 0
+smooth=input.int(5,"Signal length",minval=1)
+signal=ta.ema(value,smooth)
+alertcondition(ta.crossover(value,signal),"Cross above signal","XA Bollinger Bandwidth crossed above its signal")
+alertcondition(ta.crossunder(value,signal),"Cross below signal","XA Bollinger Bandwidth crossed below its signal")
+plot(value, "Bollinger Bandwidth", color=#21D5A1, linewidth=2)
+plot(signal, "Signal", color=#F8AE54, linewidth=2)

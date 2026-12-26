@@ -1,0 +1,49 @@
+// ####################################################################################
+// #####                                                                          #####
+// ##### HERE ARE MY AUTO-COMPARE INDICATORS FOR CROSS-EXCHANGE CHARTING WITHOUT  #####
+// ##### NEEDING TO ADD COMPARE NONSENSE AND ADJUST EVERY NEW PAIR YOU LOOK AT    #####
+// #####                                                                          #####
+// ##### YOU SHOULD BE ADDING EACH 'INDICATOR' AS IT'S OWN, NOT COMBINING ALL     #####
+// ##### UNLESS YOU KNOW WHAT YOU'RE DOING.... I DO NOT. :<                       #####
+// #####                                                                          #####
+// ##### DONT GET REKT, NEWBS   ^_^                                               #####
+// #####                                                                          #####
+// ####################################################################################
+
+
+// ############################################################################ 
+// ##### BINANCE CANDLE COMPARE INDICATOR (UNCHECK VALUES IN STATUS LINE) #####
+// ############################################################################ 
+
+// Don't get rekt trading like a newb when other exchanges are trading lower. -XA-
+
+//@version=5 
+// Exchange Comparison Indicator - Candles
+indicator("ECI - Binance USDT", shorttitle="ECI - Binance", overlay=true)
+
+// Extract the base currency from the current symbol
+baseCurrency = syminfo.basecurrency
+
+// Define the pairs for Binance
+binanceSymbol = baseCurrency + "USDT"
+
+// Fetch the OHLC data from each exchange
+getOhlcData(exchangeSymbol) =>
+    o = request.security(exchangeSymbol, timeframe.period, open)
+    h = request.security(exchangeSymbol, timeframe.period, high)
+    l = request.security(exchangeSymbol, timeframe.period, low)
+    c = request.security(exchangeSymbol, timeframe.period, close)
+    [o, h, l, c]
+
+[binanceOpen, binanceHigh, binanceLow, binanceClose] = getOhlcData("BINANCE:" + binanceSymbol)
+
+// Plotting the candles for each exchange
+plotcandle(binanceOpen, binanceHigh, binanceLow, binanceClose, color=color.new(color.orange, 100), bordercolor=color.new(color.orange, 60), wickcolor=color.new(color.orange, 60))
+
+// Create a dynamic horizontal line for the current price
+var line currentPriceLine = na
+if na(currentPriceLine)
+    currentPriceLine := line.new(x1=na, y1=binanceClose, x2=na, y2=binanceClose, width=1, color=color.new(color.orange, 75), extend=extend.both)
+else
+    line.set_y1(currentPriceLine, binanceClose)
+    line.set_y2(currentPriceLine, binanceClose)

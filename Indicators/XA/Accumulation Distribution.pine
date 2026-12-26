@@ -1,0 +1,10 @@
+//@version=6
+indicator("XA Accumulation Distribution", overlay=false)
+flow=high>low ? volume*(2*close-high-low)/(high-low) : 0
+value=ta.cum(flow)
+smooth=input.int(5,"Signal length",minval=1)
+signal=ta.ema(value,smooth)
+alertcondition(ta.crossover(value,signal),"Cross above signal","XA Accumulation Distribution crossed above its signal")
+alertcondition(ta.crossunder(value,signal),"Cross below signal","XA Accumulation Distribution crossed below its signal")
+plot(value, "Accumulation Distribution", color=#21D5A1, linewidth=2)
+plot(signal, "Signal", color=#F8AE54, linewidth=2)

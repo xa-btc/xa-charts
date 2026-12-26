@@ -1,0 +1,11 @@
+//@version=6
+indicator("XA Stochastic RSI", overlay=false)
+n=input.int(14,"Length",minval=2)
+r=ta.rsi(close,n)
+value=ta.sma(ta.stoch(r,r,r,n),3)
+smooth=input.int(5,"Signal length",minval=1)
+signal=ta.ema(value,smooth)
+alertcondition(ta.crossover(value,signal),"Cross above signal","XA Stochastic RSI crossed above its signal")
+alertcondition(ta.crossunder(value,signal),"Cross below signal","XA Stochastic RSI crossed below its signal")
+plot(value, "Stochastic RSI", color=#21D5A1, linewidth=2)
+plot(signal, "Signal", color=#F8AE54, linewidth=2)

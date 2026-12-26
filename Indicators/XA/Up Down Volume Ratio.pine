@@ -1,0 +1,12 @@
+//@version=6
+indicator("XA Up Down Volume Ratio", overlay=false)
+n=input.int(20,"Length",minval=2)
+u=math.sum(close>close[1] ? volume : 0,n)
+d=math.sum(close<close[1] ? volume : 0,n)
+value=d>0 ? u/d : na
+smooth=input.int(5,"Signal length",minval=1)
+signal=ta.ema(value,smooth)
+alertcondition(ta.crossover(value,signal),"Cross above signal","XA Up Down Volume Ratio crossed above its signal")
+alertcondition(ta.crossunder(value,signal),"Cross below signal","XA Up Down Volume Ratio crossed below its signal")
+plot(value, "Up Down Volume Ratio", color=#21D5A1, linewidth=2)
+plot(signal, "Signal", color=#F8AE54, linewidth=2)

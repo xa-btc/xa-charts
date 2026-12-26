@@ -1,0 +1,10 @@
+//@version=6
+indicator("XA Momentum", overlay=false)
+n=input.int(10,"Length",minval=2)
+value=close-close[n]
+smooth=input.int(5,"Signal length",minval=1)
+signal=ta.ema(value,smooth)
+alertcondition(ta.crossover(value,signal),"Cross above signal","XA Momentum crossed above its signal")
+alertcondition(ta.crossunder(value,signal),"Cross below signal","XA Momentum crossed below its signal")
+plot(value, "Momentum", color=#21D5A1, linewidth=2)
+plot(signal, "Signal", color=#F8AE54, linewidth=2)

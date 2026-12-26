@@ -1,0 +1,10 @@
+//@version=6
+indicator("XA Relative Strength Index", overlay=false)
+n=input.int(14,"Length",minval=2)
+value=ta.rsi(close,n)
+smooth=input.int(5,"Signal length",minval=1)
+signal=ta.ema(value,smooth)
+alertcondition(ta.crossover(value,signal),"Cross above signal","XA Relative Strength Index crossed above its signal")
+alertcondition(ta.crossunder(value,signal),"Cross below signal","XA Relative Strength Index crossed below its signal")
+plot(value, "Relative Strength Index", color=#21D5A1, linewidth=2)
+plot(signal, "Signal", color=#F8AE54, linewidth=2)

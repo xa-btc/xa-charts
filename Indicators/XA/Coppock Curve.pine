@@ -1,0 +1,10 @@
+//@version=6
+indicator("XA Coppock Curve", overlay=false)
+n=input.int(10,"Length",minval=2)
+value=ta.wma(ta.roc(close,14)+ta.roc(close,11),n)
+smooth=input.int(5,"Signal length",minval=1)
+signal=ta.ema(value,smooth)
+alertcondition(ta.crossover(value,signal),"Cross above signal","XA Coppock Curve crossed above its signal")
+alertcondition(ta.crossunder(value,signal),"Cross below signal","XA Coppock Curve crossed below its signal")
+plot(value, "Coppock Curve", color=#21D5A1, linewidth=2)
+plot(signal, "Signal", color=#F8AE54, linewidth=2)

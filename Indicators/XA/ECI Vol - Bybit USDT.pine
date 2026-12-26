@@ -1,0 +1,25 @@
+// ########################################################################################################################################### 
+// ##### BYBIT VOLUME COMPARE INDICATOR (MERGE WITH MAIN CHART, THEN SET OPACITY TO 0% ON STYLE, THEN PIN TO SCALE FULL SCREEN NO SCALE) #####
+// ########################################################################################################################################### 
+
+// Check how much volume is being traded on other exchanges without needing to pull up that chart. -XA-
+
+//@version=5
+// Exchange Comparison Indicator - Volume
+indicator("ECI Vol - Bybit USDT", shorttitle="ECI Vol - Bybit", overlay=true, scale=scale.none)
+
+// Extract the base currency from the current symbol
+baseCurrency = syminfo.basecurrency
+
+// Define the pair for Bybit
+bybitSymbol = baseCurrency + "USDT"
+
+// Fetch the volume data from Bybit
+getVolumeData(exchangeSymbol) =>
+    v = request.security(exchangeSymbol, timeframe.period, volume)
+    v
+
+bybitVolume = getVolumeData("BYBIT:" + bybitSymbol)
+
+// Plotting the volume for Bybit
+plot(bybitVolume, title="Bybit Volume", color=color.new(color.gray, 80), style=plot.style_columns, linewidth=1)

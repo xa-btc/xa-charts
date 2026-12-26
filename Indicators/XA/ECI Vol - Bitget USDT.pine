@@ -1,0 +1,25 @@
+// ############################################################################################################################################ 
+// ##### COINEX VOLUME COMPARE INDICATOR (MERGE WITH MAIN CHART, THEN SET OPACITY TO 0% ON STYLE, THEN PIN TO SCALE FULL SCREEN NO SCALE) #####
+// ############################################################################################################################################ 
+
+// Check how much volume is being traded on other exchanges without needing to pull up that chart. -XA-
+
+//@version=5
+// Exchange Comparison Indicator - Volume
+indicator("ECI Vol - Bitget USDT", shorttitle="ECI Vol - Bitget", overlay=true, scale=scale.none)
+
+// Extract the base currency from the current symbol
+baseCurrency = syminfo.basecurrency
+
+// Define the pair for Bitget
+bitgetSymbol = baseCurrency + "USDT"
+
+// Fetch the volume data from Bitget
+getVolumeData(exchangeSymbol) =>
+    v = request.security(exchangeSymbol, timeframe.period, volume)
+    v
+
+bitgetVolume = getVolumeData("Bitget:" + bitgetSymbol)
+
+// Plotting the volume for Bitget
+plot(bitgetVolume, title="Bitget Volume", color=color.rgb(75, 35, 80, 100), style=plot.style_columns, linewidth=1)

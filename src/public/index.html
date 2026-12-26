@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="icon" type="image/png" href="/xa.png" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>XA Charts | Market workspace</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/workspace/desk.css" />
+  </head>
+  <body>
+    <header id="chartBar">
+      <div class="brand"><img src="/xa.png" width="32" height="32" alt="" /><span>XA Charts</span></div>
+      <span class="divider"></span>
+      <span class="workspace">Market workspace</span>
+      <div id="timeframes" role="toolbar" aria-label="Favorite chart intervals"></div>
+      <details id="intervalMenu" name="chart-menu">
+        <summary title="Chart interval and favorites" aria-label="Chart interval and favorites">⌄</summary>
+        <div id="intervalPanel">
+          <strong>Chart interval</strong>
+          <input type="search" id="intervalSearch" aria-label="Search intervals" placeholder="Search or add: 5m, 2h, 1D" />
+          <div id="intervalGroups"></div>
+          <small>Star an interval to pin it.</small>
+        </div>
+      </details>
+    <nav aria-label="Chart tools">
+      <details id="layoutPicker" name="chart-menu">
+        <summary title="Chart layout" aria-label="Chart layout">▦ <span id="layoutName">2×2</span></summary>
+        <div class="layoutMenu">
+          <div id="layoutChoices" role="group" aria-label="Chart layouts"></div>
+          <fieldset id="layoutSync"><legend>Sync in layout</legend>
+            <label class="groupPicker"><span id="chart-group-label">Selected chart group</span><select id="chart-link-group" disabled><option value="">Default</option></select></label>
+          </fieldset>
+        </div>
+      </details>
+      <select id="layout" aria-label="Chart layout" hidden></select>
+      <button id="focusChart" title="Maximize chart" aria-controls="grid" aria-pressed="false" disabled>Maximize chart</button>
+      <select id="chartType" aria-label="Selected chart type" title="Chart type">
+        <optgroup label="Price bars"><option>Candles</option><option>Hollow candles</option><option>Bollinger Bars</option><option>Bars</option><option>Volume candles</option><option>High-low</option></optgroup>
+        <optgroup label="Close"><option>Line</option><option>Line with markers</option><option>Step line</option><option>Area</option><option>HLC area</option><option>Baseline</option><option>Columns</option></optgroup>
+        <optgroup label="Profiles"><option>Volume footprint</option><option>Time price opportunity</option><option>Session volume profile</option></optgroup>
+        <optgroup label="Synthetic"><option>Heikin Ashi</option><option>Renko</option><option>Line break</option><option>Kagi</option><option>Point &amp; figure</option><option>Range</option></optgroup>
+      </select>
+      <label title="Price scale">
+        <select id="priceScale" disabled aria-label="Selected chart price scale">
+          <option value="price">Linear</option>
+          <option value="log">Logarithmic</option>
+          <option value="percent">Percentage</option>
+          <option value="indexed">Indexed to 100</option>
+        </select>
+      </label>
+      <details id="sync" name="chart-menu">
+        <summary title="Sync charts" aria-label="Sync charts">⇄</summary>
+        <div id="syncOptions"></div>
+      </details>
+      <button id="indicators">ƒ Indicators</button><button id="compareMarkets" aria-label="Compare exchanges" title="Compare exchanges">⊕</button><button id="chartSettings" aria-label="Settings" title="Settings">⚙</button><button id="toggleStatus" title="Show or hide chart status" aria-label="Status">ⓘ</button>
+      <button id="resetChart" title="Reset chart view (Alt+R)" aria-label="Reset chart view">↺</button>
+      <details id="snapshot" name="chart-menu">
+        <summary title="Take a snapshot" aria-label="Take a snapshot"><svg width="20" height="18" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5h5l2-3h6l2 3h5v13H2Z"/><circle cx="12" cy="11" r="4"/></svg></summary>
+        <div>
+          <button value="copy">Copy chart image <kbd>Ctrl Shift S</kbd></button>
+          <button value="save">Save chart PNG</button>
+          <button value="copyGrid">Copy visible layout</button>
+          <button value="saveGrid">Save layout PNG</button>
+          <button value="pair">Copy pair</button>
+          <button value="quote">Copy live price</button>
+          <button value="price">Copy candle close</button>
+          <button value="details">Copy market details</button>
+        </div>
+      </details>
+      <button id="create" class="accent">+ Alert</button>
+      <button id="feeds" aria-label="Feed status" title="Feed status">◉</button>
+      <select id="uiLanguage" title="Language" aria-label="Language"></select>
+      <select id="quickTheme" aria-label="Theme" title="Theme"></select>
+      <time id="clock"></time>
+    </nav>
+    <details id="moreTools">
+      <summary aria-label="More chart tools" title="More chart tools">•••</summary>
+      <div id="toolOverflow"></div>
+    </details>
+    </header>
+    <main>
+      <section id="grid" aria-label="Market charts"></section>
+      <aside>
+        <div id="panelTitle"></div>
+        <div id="panel"></div>
+      </aside>
+        <div class="tabs" id="sideRail" role="toolbar" aria-label="Workspace panels">
+          <button data-tab="log" class="selected">Alert log</button
+          ><button data-tab="rules">Rules</button
+          ><button data-tab="markets">Watchlist</button>
+          <button data-tab="scanner">Scanner</button
+          ><button data-tab="liquidations">Liquidations</button
+          ><button data-tab="news">News</button>
+          <button data-tab="objects">Object tree</button>
+          <button data-tab="values">Data Window</button>
+          <button type="button" id="toggleDrawings" aria-controls="drawingRail" aria-expanded="false" title="Toggle drawing tools" aria-label="Toggle drawing tools">
+            <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 21l1-5L17 3a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3L8 20zM14 6l4 4M4 16l4 4M13 21h8"/>
+            </svg>
+          </button>
+          <button id="keyHelp" title="Keyboard shortcuts" aria-label="Keyboard shortcuts">?</button>
+        </div>
+
+    </main>
+    <footer>
+      <button id="nextOpen" disabled aria-controls="nextDesk" aria-expanded="false" aria-label="Tools panel" title="Expand tools panel">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 10.5 8 5.5 13 10.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <span id="summary" role="status">Connecting to market feeds&#8230;</span>
+      <span class="tvDisclaimer" data-version="{{XA_VERSION}}">XA Charts v{{XA_VERSION}} is not affiliated with <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer">TradingView</a>.</span>
+      <button id="chartCredit" popovertarget="chartNotice" aria-label="Chart attribution" title="Chart attribution">i</button>
+      <div id="chartNotice" popover>TradingView Lightweight Charts™<br>Copyright (с) 2025 TradingView, Inc. <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer">https://www.tradingview.com/</a></div>
+    </footer>
+    <dialog id="modal">
+      <div class="dialoghead">
+        <h2 id="title"></h2>
+        <button id="close" aria-label="Close">×</button>
+      </div>
+      <section id="content"></section>
+    </dialog>
+    <template id="ruleForm"
+      ><form class="alertEditor">
+        <label
+          >Condition<select name="kind">
+            <option>price above</option>
+            <option>price below</option>
+            <option>price crossing</option>
+            <option>price enters range</option>
+            <option>price exits range</option>
+            <option value="candle close moves up">Percentage increase at candle close</option>
+            <option value="candle close moves down">Percentage decrease at candle close</option>
+            <option>candle close above</option>
+            <option>candle close below</option>
+            <option>candle close crosses above</option>
+            <option>candle close crosses below</option>
+            <option>arbitrage</option>
+            <option value="market deviation">Arbitrage opportunity · market median</option>
+            <option>volatility</option>
+            <option>listing</option>
+            <option>news</option>
+            <option>liquidation</option>
+          </select></label
+        ><label
+          ><span>Market</span><input
+            name="pair"
+            required
+            placeholder="BTC-USD or *" /></label
+        ><label hidden>News topic<select name="newsTopic"><option value="all">All headlines</option><option value="listing">Listing announcements</option><option value="delisting">Delisting announcements</option></select></label
+        ><label hidden>Headline contains<input name="keyword" maxlength="160" placeholder="Any headline" /></label
+        ><label><span>Exchange</span><select name="venue"></select></label
+        ><label>Reference exchange<select name="reference"></select></label
+        ><label
+          ><span id="limitLabel">Price</span
+          ><input
+            type="number"
+            min="0"
+            step="any"
+            name="threshold"
+            value="7"
+            required /></label
+        ><label hidden>Completed candles to compare<input type="number" name="lookback" value="1" min="1" max="100" step="1" required disabled /></label
+        ><label hidden>Upper price<input type="number" name="upperThreshold" min="0" step="any" required disabled /></label
+        ><label
+          >Window in minutes<input
+            name="minutes"
+            type="number"
+            min="1"
+            max="1440"
+            value="5"
+        /></label>
+        <label hidden>Price direction<select name="direction">
+          <option value="either">Either direction</option>
+          <option value="up">Upward only</option>
+          <option value="down">Downward only</option>
+        </select></label>
+        <label hidden>Listing type<select name="listingScope">
+          <option value="pair">New or returning trading pair</option>
+          <option value="firstPair">First observation of a trading pair</option>
+          <option value="asset">First listing of a base asset</option>
+        </select></label>
+        <label hidden>Liquidation measurement<select name="liquidationMode">
+          <option value="single">Single report</option>
+          <option value="total">Rolling total per exchange</option>
+          <option value="combined">Rolling total across exchanges</option>
+        </select></label>
+        <label hidden>Liquidated position<select name="liquidationSide">
+          <option value="Any">Long or short</option>
+          <option value="Long">Long only</option>
+          <option value="Short">Short only</option>
+        </select></label>
+        <label hidden>Compare price with<select name="windowMode">
+          <option value="start">First price in the starting minute</option>
+          <option value="extreme">High or low within the window</option>
+        </select></label>
+        <p class="error"></p>
+        <details>
+          <summary>Notification settings</summary>
+          <label>Expires (local time, optional)<input type="datetime-local" step="any" name="expiresAt" /></label>
+          <label>Trigger frequency<select name="frequency">
+            <option value="repeat">Repeat</option>
+            <option value="once">Once, then pause</option>
+          </select></label>
+          <label>Alert name<input name="alertTitle" maxlength="100" /></label
+          ><label
+            >Cooldown per market (seconds)<input
+              name="cooldown"
+              type="number"
+              min="0"
+              max="86400"
+              value="0" /></label
+          ><label
+            >Delivery<select name="routing">
+              <option value="all">All configured destinations</option>
+              <option value="choose">Choose destinations</option>
+              <option value="log">Alert log only</option>
+            </select></label
+          >
+          <div class="channelChoices"></div>
+          <label>Message prefix<input name="notificationNote" maxlength="300" placeholder="{{ticker}} on {{exchange}} · {{condition}}" /></label>
+          <small>Use {{ticker}}, {{exchange}} or {{condition}}. Trigger details follow automatically.</small>
+          <label>Browser sound<select name="sound"><option value="">Use common setting</option><option>Off</option></select></label>
+          <label>Audio clip<select name="soundClip"><option value="">Browser default</option></select></label>
+          <label>Pitch multiplier<input name="soundPitch" type="number" min="0.5" max="2" step="0.01" placeholder="1" /></label>
+          <label>Escalation group<input name="soundGroup" maxlength="48" placeholder="Optional group for this pair" /></label>
+          <label>Sound duration<select name="soundDuration"><option value="">Use common setting</option></select></label>
+          <label>Sound volume (% of master)<input name="soundLevel" type="number" min="0" max="100" placeholder="100" /></label>
+          <small class="ruleVolume" aria-live="polite"></small>
+          <button type="button" class="testTone">Preview sound</button>
+          <label>Browser pop-up<select name="toast"><option value="">Use common setting</option><option>Show</option><option>Hide</option></select></label>
+        </details>
+        <button class="accent">Create alert</button>
+      </form></template
+    >
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

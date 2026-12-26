@@ -1,0 +1,12 @@
+//@version=6
+indicator("XA Autocorrelation", overlay=false)
+n=input.int(30,"Length",minval=2)
+lag=input.int(1,"Lag",minval=1)
+ret=ta.change(close)
+value=ta.correlation(ret,ret[lag],n)
+smooth=input.int(5,"Signal length",minval=1)
+signal=ta.ema(value,smooth)
+alertcondition(ta.crossover(value,signal),"Cross above signal","XA Autocorrelation crossed above its signal")
+alertcondition(ta.crossunder(value,signal),"Cross below signal","XA Autocorrelation crossed below its signal")
+plot(value, "Autocorrelation", color=#21D5A1, linewidth=2)
+plot(signal, "Signal", color=#F8AE54, linewidth=2)

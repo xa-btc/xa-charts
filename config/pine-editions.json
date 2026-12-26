@@ -1,0 +1,18 @@
+[
+  {
+    "originalUrl": "https://www.luxalgo.com/library/indicator/fair-value-gap/",
+    "url": "https://www.tradingview.com/script/jWY4Uiez-Fair-Value-Gap-LuxAlgo/",
+    "title": "Fair Value Gap [LuxAlgo]",
+    "author": "LuxAlgo",
+    "version": "4.0",
+    "sha256": "0c844884dca450281e79c4a2ac8adedc423b6024cb7f2476c3332169f7688875"
+  },
+  {
+    "originalUrl": "https://www.luxalgo.com/library/indicator/higher-timeframe-stochastic-buckets/",
+    "url": "https://www.tradingview.com/script/I45oaFJm-Higher-Timeframe-Stochastic-Buckets-LuxAlgo/",
+    "title": "Higher Timeframe Stochastic Buckets [LuxAlgo]",
+    "author": "ChristopherDownie",
+    "version": "1.0",
+    "sha256": "1593e5e46e1db37964812dc45feae8cfdf6b1e75f0b668d6195692ee4c18765c"
+  }
+]

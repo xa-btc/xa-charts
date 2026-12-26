@@ -1,0 +1,12 @@
+//@version=6
+indicator("XA Choppiness Index", overlay=false)
+n=input.int(14,"Length",minval=2)
+hi=ta.highest(high,n)
+lo=ta.lowest(low,n)
+value=hi>lo ? 100*math.log(math.sum(ta.tr(true),n)/(hi-lo))/math.log(n) : 0
+smooth=input.int(5,"Signal length",minval=1)
+signal=ta.ema(value,smooth)
+alertcondition(ta.crossover(value,signal),"Cross above signal","XA Choppiness Index crossed above its signal")
+alertcondition(ta.crossunder(value,signal),"Cross below signal","XA Choppiness Index crossed below its signal")
+plot(value, "Choppiness Index", color=#21D5A1, linewidth=2)
+plot(signal, "Signal", color=#F8AE54, linewidth=2)

@@ -1,0 +1,25 @@
+// ############################################################################################################################################ 
+// ##### GATEIO VOLUME COMPARE INDICATOR (MERGE WITH MAIN CHART, THEN SET OPACITY TO 0% ON STYLE, THEN PIN TO SCALE FULL SCREEN NO SCALE) #####
+// ############################################################################################################################################ 
+
+// Check how much volume is being traded on other exchanges without needing to pull up that chart. -XA-
+
+//@version=5
+// Exchange Comparison Indicator - Volume
+indicator("ECI Vol - GateIO USDT", shorttitle="ECI Vol - GateIO", overlay=true, scale=scale.none)
+
+// Extract the base currency from the current symbol
+baseCurrency = syminfo.basecurrency
+
+// Define the pair for GateIO
+gateioSymbol = baseCurrency + "USDT"
+
+// Fetch the volume data from GateIO
+getVolumeData(exchangeSymbol) =>
+    v = request.security(exchangeSymbol, timeframe.period, volume)
+    v
+
+gateioVolume = getVolumeData("GateIO:" + gateioSymbol)
+
+// Plotting the volume for GateIO
+plot(gateioVolume, title="GateIO Volume", color=color.new(color.teal, 80), style=plot.style_columns, linewidth=1)

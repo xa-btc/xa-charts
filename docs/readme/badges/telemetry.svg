@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="34" viewBox="0 -3 180 34" role="img" aria-label="App telemetry · None">
+  <title>App telemetry · None</title>
+  <rect width="180" height="28" rx="6" fill="#243447"/>
+  <path d="M120 0h54q6 0 6 6v16q0 6-6 6h-54Z" fill="#08765a"/>
+  <g fill="white" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="13.5" font-weight="600">
+    <text x="60" y="19">App telemetry</text>
+    <text x="150" y="19">None</text>
+  </g>
+</svg>

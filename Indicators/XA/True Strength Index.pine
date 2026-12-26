@@ -1,0 +1,10 @@
+//@version=6
+indicator("XA True Strength Index", overlay=false)
+n=input.int(25,"Length",minval=2)
+value=100*ta.tsi(close,13,n)
+smooth=input.int(5,"Signal length",minval=1)
+signal=ta.ema(value,smooth)
+alertcondition(ta.crossover(value,signal),"Cross above signal","XA True Strength Index crossed above its signal")
+alertcondition(ta.crossunder(value,signal),"Cross below signal","XA True Strength Index crossed below its signal")
+plot(value, "True Strength Index", color=#21D5A1, linewidth=2)
+plot(signal, "Signal", color=#F8AE54, linewidth=2)

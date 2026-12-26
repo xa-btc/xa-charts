@@ -1,0 +1,17 @@
+[package]
+name = "xa-charts"
+version = "1.0.0"
+edition = "2021"
+
+[dependencies]
+eframe = { version = "0.31.1", default-features = false, features = ["default_fonts","glow"] }
+ureq = {version="2.12",default-features=false,features=["json"]}
+serde_json = "1"
+chrono = "0.4"
+open = "5"
+rfd = "0.15"
+
+[build-dependencies]
+serde_json = "1"
+winresource = "0.1"
+image = {version="0.25",default-features=false,features=["ico","png"]}

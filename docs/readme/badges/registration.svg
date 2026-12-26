@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="269" height="34" viewBox="0 -3 269 34" role="img" aria-label="Exchange registration required · No">
+  <title>Exchange registration required · No</title>
+  <rect width="269" height="28" rx="6" fill="#243447"/>
+  <path d="M225 0h38q6 0 6 6v16q0 6-6 6h-38Z" fill="#08765a"/>
+  <g fill="white" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="13.5" font-weight="600">
+    <text x="112.5" y="19">Exchange registration required</text>
+    <text x="247" y="19">No</text>
+  </g>
+</svg>

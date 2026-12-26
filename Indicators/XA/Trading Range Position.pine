@@ -1,0 +1,12 @@
+//@version=6
+indicator("XA Trading Range Position", overlay=false)
+n=input.int(20,"Length",minval=2)
+hi=ta.highest(high,n)
+lo=ta.lowest(low,n)
+value=hi>lo ? 100*(close-lo)/(hi-lo) : 50
+smooth=input.int(5,"Signal length",minval=1)
+signal=ta.ema(value,smooth)
+alertcondition(ta.crossover(value,signal),"Cross above signal","XA Trading Range Position crossed above its signal")
+alertcondition(ta.crossunder(value,signal),"Cross below signal","XA Trading Range Position crossed below its signal")
+plot(value, "Trading Range Position", color=#21D5A1, linewidth=2)
+plot(signal, "Signal", color=#F8AE54, linewidth=2)

@@ -1,0 +1,12 @@
+//@version=6
+indicator("XA Chaikin Oscillator", overlay=false)
+n=input.int(3,"Length",minval=2)
+flow=high>low ? volume*(2*close-high-low)/(high-low) : 0
+ad=ta.cum(flow)
+value=ta.ema(ad,n)-ta.ema(ad,10)
+smooth=input.int(5,"Signal length",minval=1)
+signal=ta.ema(value,smooth)
+alertcondition(ta.crossover(value,signal),"Cross above signal","XA Chaikin Oscillator crossed above its signal")
+alertcondition(ta.crossunder(value,signal),"Cross below signal","XA Chaikin Oscillator crossed below its signal")
+plot(value, "Chaikin Oscillator", color=#21D5A1, linewidth=2)
+plot(signal, "Signal", color=#F8AE54, linewidth=2)

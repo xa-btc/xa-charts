@@ -1,0 +1,6 @@
+{
+  "edition": "future",
+  "local": 4337,
+  "remote": 14337,
+  "protected": [4317, 4327, 14317, 14327]
+}

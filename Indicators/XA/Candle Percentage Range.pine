@@ -1,0 +1,20 @@
+// ###################################
+// ##### CANDLE PERCENTAGE RANGE #####
+// ###################################
+
+//@version=5
+indicator("Candle Percentage Range", shorttitle="CPR", overlay=true, max_labels_count=500)
+
+minRange = input.int(1, "Minimum range (%)", minval=1, maxval=100)
+maxRange = input.int(100, "Maximum range (%)", minval=1, maxval=100)
+labelTextColor = input.color(color.white, "Label Text Color")
+showPercent = input.bool(false, "Show % symbol")
+positivePosition = input.string("Top", "Positive move label", options=["Top", "Bottom"])
+negativePosition = input.string("Bottom", "Negative move label", options=["Top", "Bottom"])
+rising = close >= open
+above = rising ? positivePosition == "Top" : negativePosition == "Top"
+startPrice = rising ? low : high
+rangePct = startPrice > 0 ? (high - low) * 100 / startPrice : na
+// The final slider position includes every move of 100% or more.
+if rangePct >= minRange and (maxRange == 100 or rangePct <= maxRange)
+    label.new(bar_index, above ? high : low, text=str.tostring(math.floor(rangePct)) + (showPercent ? "%" : ""), style=label.style_none, textcolor=labelTextColor, yloc=above ? yloc.abovebar : yloc.belowbar, size=size.small)

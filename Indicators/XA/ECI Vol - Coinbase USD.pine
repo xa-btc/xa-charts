@@ -1,0 +1,25 @@
+// ############################################################################################################################################## 
+// ##### COINBASE VOLUME COMPARE INDICATOR (MERGE WITH MAIN CHART, THEN SET OPACITY TO 0% ON STYLE, THEN PIN TO SCALE FULL SCREEN NO SCALE) #####
+// ############################################################################################################################################## 
+
+// Check how much volume is being traded on other exchanges without needing to pull up that chart. -XA-
+
+//@version=5
+// Exchange Comparison Indicator - Volume
+indicator("ECI Vol - Coinbase USD", shorttitle="ECI Vol - Coinbase", overlay=true, scale=scale.none)
+
+// Extract the base currency from the current symbol
+baseCurrency = syminfo.basecurrency
+
+// Define the pair for Coinbase
+coinbaseSymbol = baseCurrency + "USD"
+
+// Fetch the volume data from Coinbase
+getVolumeData(exchangeSymbol) =>
+    v = request.security(exchangeSymbol, timeframe.period, volume)
+    v
+
+coinbaseVolume = getVolumeData("COINBASE:" + coinbaseSymbol)
+
+// Plotting the volume for Coinbase
+plot(coinbaseVolume, title="Coinbase Volume", color=color.new(color.fuchsia, 80), style=plot.style_columns, linewidth=1)

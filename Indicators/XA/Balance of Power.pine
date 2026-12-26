@@ -1,0 +1,11 @@
+//@version=6
+indicator("XA Balance of Power", overlay=false)
+n=input.int(14,"Length",minval=2)
+bp=high>low ? (close-open)/(high-low) : 0
+value=ta.sma(bp,n)
+smooth=input.int(5,"Signal length",minval=1)
+signal=ta.ema(value,smooth)
+alertcondition(ta.crossover(value,signal),"Cross above signal","XA Balance of Power crossed above its signal")
+alertcondition(ta.crossunder(value,signal),"Cross below signal","XA Balance of Power crossed below its signal")
+plot(value, "Balance of Power", color=#21D5A1, linewidth=2)
+plot(signal, "Signal", color=#F8AE54, linewidth=2)

@@ -1,0 +1,11 @@
+//@version=6
+indicator("XA Volume Dry Up", overlay=false)
+n=input.int(20,"Length",minval=2)
+v=ta.sma(volume,n)
+value=v>0 ? 100*(volume/v-1) : 0
+smooth=input.int(5,"Signal length",minval=1)
+signal=ta.ema(value,smooth)
+alertcondition(ta.crossover(value,signal),"Cross above signal","XA Volume Dry Up crossed above its signal")
+alertcondition(ta.crossunder(value,signal),"Cross below signal","XA Volume Dry Up crossed below its signal")
+plot(value, "Volume Dry Up", color=#21D5A1, linewidth=2)
+plot(signal, "Signal", color=#F8AE54, linewidth=2)

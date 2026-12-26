@@ -1,0 +1,11 @@
+//@version=6
+indicator("XA Ease of Movement", overlay=false)
+n=input.int(14,"Length",minval=2)
+raw=volume>0 ? ta.change(hl2)*(high-low)/volume : 0
+value=ta.sma(raw,n)
+smooth=input.int(5,"Signal length",minval=1)
+signal=ta.ema(value,smooth)
+alertcondition(ta.crossover(value,signal),"Cross above signal","XA Ease of Movement crossed above its signal")
+alertcondition(ta.crossunder(value,signal),"Cross below signal","XA Ease of Movement crossed below its signal")
+plot(value, "Ease of Movement", color=#21D5A1, linewidth=2)
+plot(signal, "Signal", color=#F8AE54, linewidth=2)

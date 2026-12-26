@@ -1,0 +1,92 @@
+[
+  {
+    "key": "liquid-trader/UtilityLibrary/5",
+    "url": "https://www.tradingview.com/script/IzcfWNjh-UtilityLibrary/",
+    "sha256": "4902bb711daaa3714a42f521f1706c4dcc4e14de7ecb7628af08bd10d0da39c2"
+  },
+  {
+    "key": "PineCoders/ConditionalAverages/2",
+    "url": "https://www.tradingview.com/script/9l0ZpuQU-ConditionalAverages/",
+    "sha256": "24f89264710a97c33672fe8d222858f94a5606580ccbeb1530649f39ee05e57c"
+  },
+  {
+    "key": "SpinTrades/TheStratGrammar/1",
+    "url": "https://www.tradingview.com/script/fyVsfy8l-TheStrat-Grammar-Objective-Bar-State-Definitions-and-Notation/",
+    "sha256": "47758edcfa7400263bd4e12a5b29d2c7c97def48257ed6572741349279c9e783"
+  },
+  {
+    "key": "toodegrees/forex_factory_decoding/44",
+    "url": "https://www.tradingview.com/script/Q78LeoTL-forex-factory-decoding/",
+    "sha256": "ce16d871a6b22cff987e297c829d23612a3186322ef9b917ad95919f4fc58e4a"
+  },
+  {
+    "key": "toodegrees/forex_factory_decoding/46",
+    "url": "https://www.tradingview.com/script/Q78LeoTL-forex-factory-decoding/",
+    "sha256": "70092e6bbd85155a27976e09bb3b9181e1f832b8988926a71dcc66a59216440d"
+  },
+  {
+    "key": "toodegrees/forex_factory_events_id_A/12",
+    "url": "https://www.tradingview.com/script/2hLfZ42b-forex-factory-events-id-A/",
+    "sha256": "0ba1336e809219984947f872b866cf5e7ab74e48aa663e3553981e70274c9241"
+  },
+  {
+    "key": "toodegrees/forex_factory_events_id_B/34",
+    "url": "https://www.tradingview.com/script/fswwZuhU-forex-factory-events-id-B/",
+    "sha256": "6aeeebc10620b4b3db063756d9026d619fefc2b2782b600501caf06b57216b05"
+  },
+  {
+    "key": "toodegrees/forex_factory_events_id_B/36",
+    "url": "https://www.tradingview.com/script/fswwZuhU-forex-factory-events-id-B/",
+    "sha256": "7de707a4ae9738146ebc23b8c46814055545026d231dffd9d7fc5e15c3f3056f"
+  },
+  {
+    "key": "toodegrees/forex_factory_utility/17",
+    "url": "https://www.tradingview.com/script/DHRsmWy1-forex-factory-utility/",
+    "sha256": "209aff3652b15b0867c9ace746d8b58264ec1332e45ddb71ff928ccfa8d79db6"
+  },
+  {
+    "key": "TradingView/LibraryCOT/5",
+    "url": "https://www.tradingview.com/script/ysFf2OTq-LibraryCOT/",
+    "sha256": "095bcef1e4a261c5b21081ad260ed0d8a7dc89c30e70e3bdc381d03a2f02e872"
+  },
+  {
+    "key": "TradingView/RelativeValue/2",
+    "url": "https://www.tradingview.com/script/cZnSLls2-RelativeValue/",
+    "sha256": "ae9639a064ce36ed9ad40f54d3758ded64b6d5f429947908cf044c814d183fe2"
+  },
+  {
+    "key": "TradingView/RelativeValue/3",
+    "url": "https://www.tradingview.com/script/cZnSLls2-RelativeValue/",
+    "sha256": "44d71612a7596a11258e244e500c0ce56b563eceac2f07973b16b5dec4c7480d"
+  },
+  {
+    "key": "TradingView/Request/3",
+    "url": "https://www.tradingview.com/script/Rpmobpw5-Request/",
+    "sha256": "ced94356a9c1277cb079b1fb786780c262f39f6b68ff29fb8e8b0d6c031e681b"
+  },
+  {
+    "key": "TradingView/ta/7",
+    "url": "https://www.tradingview.com/script/BICzyhq0-ta/",
+    "sha256": "c6888dbdf18c0c19fe5ba915d0df0cb2361f4f2f26f1e67953ac35a8f0d60876"
+  },
+  {
+    "key": "TradingView/ta/10",
+    "url": "https://www.tradingview.com/script/BICzyhq0-ta/",
+    "sha256": "b3ad473e599a5260c4deeefd419ac1a84a5e553462d9172ba4d719afe461a319"
+  },
+  {
+    "key": "TradingView/ta/12",
+    "url": "https://www.tradingview.com/script/BICzyhq0-ta/",
+    "sha256": "ec97826259eae186977f864b37333d5d2624666b206448ea4c4f01e87e8bdb72"
+  },
+  {
+    "key": "TradingView/ta/14",
+    "url": "https://www.tradingview.com/script/BICzyhq0-ta/",
+    "sha256": "7cb212583594abd0a5c884c82b1017204c00f3b7345618a8ef86c5c9acd64008"
+  },
+  {
+    "key": "LonesomeTheBlue/CreateAndShowZigzag/1",
+    "url": "https://www.tradingview.com/script/s1kd2R7I-CreateAndShowZigzag/",
+    "sha256": "e19ef8a8d8c3ddfcdcda98f1e9bf881bad86428a8bbac790a66e168cc0f0454e"
+  }
+]

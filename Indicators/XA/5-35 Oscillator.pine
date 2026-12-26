@@ -1,0 +1,11 @@
+//@version=6
+indicator("XA 5-35 Oscillator", overlay=false)
+n=input.int(5,"Length",minval=2)
+slow=input.int(35,"Slow length",minval=2)
+value=ta.sma(close,n)-ta.sma(close,slow)
+smooth=input.int(5,"Signal length",minval=1)
+signal=ta.ema(value,smooth)
+alertcondition(ta.crossover(value,signal),"Cross above signal","XA 5-35 Oscillator crossed above its signal")
+alertcondition(ta.crossunder(value,signal),"Cross below signal","XA 5-35 Oscillator crossed below its signal")
+plot(value, "5-35 Oscillator", color=#21D5A1, linewidth=2)
+plot(signal, "Signal", color=#F8AE54, linewidth=2)

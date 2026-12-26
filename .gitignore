@@ -1,0 +1,490 @@
+# Deny by default. Approve each new public file explicitly.
+*
+!/Indicators/
+!/Indicators/XA/
+!/config/
+!/docs/
+!/docs/readme/
+!/docs/readme/badges/
+!/notices/
+!/packaging/
+!/scripts/
+!/src/
+!/src/desktop/
+!/src/desktop/src/
+!/src/workspace/
+!/src/workspace/lang/
+!/src/public/
+!/tests/
+!/.gitignore
+!/.github/
+!/.github/ISSUE_TEMPLATE/
+!/.github/ISSUE_TEMPLATE/bug_report.md
+!/.github/ISSUE_TEMPLATE/feature_request.md
+!/CONTRIBUTING.md
+!/SECURITY.md
+!/CHANGELOG.md
+!/Indicators/XA/24hr volume.pine
+!/Indicators/XA/5-35 Oscillator.pine
+!/Indicators/XA/ATR Expansion.pine
+!/Indicators/XA/Accelerator Oscillator.pine
+!/Indicators/XA/Accumulation Distribution.pine
+!/Indicators/XA/Autocorrelation.pine
+!/Indicators/XA/Average Directional Index.pine
+!/Indicators/XA/Average True Range.pine
+!/Indicators/XA/Awesome Oscillator.pine
+!/Indicators/XA/Balance of Power.pine
+!/Indicators/XA/Binance Arb.pine
+!/Indicators/XA/Bollinger Bands.pine
+!/Indicators/XA/Bollinger Bandwidth.pine
+!/Indicators/XA/Candle Percentage Range.pine
+!/Indicators/XA/Chaikin Money Flow.pine
+!/Indicators/XA/Chaikin Oscillator.pine
+!/Indicators/XA/Chaikin Volatility.pine
+!/Indicators/XA/Chande Momentum.pine
+!/Indicators/XA/Choppiness Index.pine
+!/Indicators/XA/Commodity Channel Index.pine
+!/Indicators/XA/Coppock Curve.pine
+!/Indicators/XA/Correlation Trend Index.pine
+!/Indicators/XA/Donchian Channels.pine
+!/Indicators/XA/Donchian Width.pine
+!/Indicators/XA/ECI - Binance USDT.pine
+!/Indicators/XA/ECI - Bitfinex USD.pine
+!/Indicators/XA/ECI - Bitget USDT.pine
+!/Indicators/XA/ECI - Bybit USDT.pine
+!/Indicators/XA/ECI - Coinbase USD.pine
+!/Indicators/XA/ECI - Coinex USDT.pine
+!/Indicators/XA/ECI - GateIO USDT.pine
+!/Indicators/XA/ECI - Kraken USD.pine
+!/Indicators/XA/ECI - KuCoin USDT.pine
+!/Indicators/XA/ECI Vol - Binance USDT.pine
+!/Indicators/XA/ECI Vol - Bitfinex USDT.pine
+!/Indicators/XA/ECI Vol - Bitget USDT.pine
+!/Indicators/XA/ECI Vol - Bybit USDT.pine
+!/Indicators/XA/ECI Vol - Coinbase USD.pine
+!/Indicators/XA/ECI Vol - Coinex USDT.pine
+!/Indicators/XA/ECI Vol - GateIO USDT.pine
+!/Indicators/XA/ECI Vol - Kraken USD.pine
+!/Indicators/XA/ECI Vol - KuCoin USDT.pine
+!/Indicators/XA/Ease of Movement.pine
+!/Indicators/XA/Keltner Channels.pine
+!/Indicators/XA/Linear Regression Envelope.pine
+!/Indicators/XA/Momentum.pine
+!/Indicators/XA/Money Flow Index.pine
+!/Indicators/XA/Multi Exchange Candles.pine
+!/Indicators/XA/Multi Timeframe Price Change.pine
+!/Indicators/XA/Premiums.pine
+!/Indicators/XA/Rate of Change.pine
+!/Indicators/XA/Relative Strength Index.pine
+!/Indicators/XA/STARC Bands.pine
+!/Indicators/XA/Standard Deviation.pine
+!/Indicators/XA/Stochastic RSI.pine
+!/Indicators/XA/Stochastic.pine
+!/Indicators/XA/TRIX.pine
+!/Indicators/XA/Trading Range Position.pine
+!/Indicators/XA/True Strength Index.pine
+!/Indicators/XA/Ulcer Index.pine
+!/Indicators/XA/Up Down Volume Ratio.pine
+!/Indicators/XA/VWMA Envelope.pine
+!/Indicators/XA/Vertical Horizontal Filter.pine
+!/Indicators/XA/Volume Dry Up.pine
+!/Indicators/XA/Volume Oscillator.pine
+!/Indicators/XA/Volume Zone Oscillator.pine
+!/Indicators/XA/Williams Percent R.pine
+!/Indicators/XA/Williams Vix Fix.pine
+!/Indicators/XA/ZLEMA Envelope.pine
+!/LICENSE
+!/README.md
+!/config/app.json
+!/config/maintenance.json
+!/config/pine-audit-market.json
+!/config/pine-editions.json
+!/config/pine-library-lock.json
+!/docs/readme/README.md
+!/docs/readme/af.md
+!/docs/readme/am.md
+!/docs/readme/ar.md
+!/docs/readme/az.md
+!/docs/readme/badges/cost.svg
+!/docs/readme/badges/keys.svg
+!/docs/readme/badges/registration.svg
+!/docs/readme/badges/telemetry.svg
+!/docs/readme/be.md
+!/docs/readme/bg.md
+!/docs/readme/bn.md
+!/docs/readme/bs.md
+!/docs/readme/ca.md
+!/docs/readme/cs.md
+!/docs/readme/da.md
+!/docs/readme/de.md
+!/docs/readme/el.md
+!/docs/readme/es.md
+!/docs/readme/et.md
+!/docs/readme/eu.md
+!/docs/readme/fa.md
+!/docs/readme/fi.md
+!/docs/readme/fil.md
+!/docs/readme/fr.md
+!/docs/readme/ga.md
+!/docs/readme/gu.md
+!/docs/readme/ha.md
+!/docs/readme/he.md
+!/docs/readme/hi.md
+!/docs/readme/hr.md
+!/docs/readme/hu.md
+!/docs/readme/hy.md
+!/docs/readme/id.md
+!/docs/readme/ig.md
+!/docs/readme/is.md
+!/docs/readme/it.md
+!/docs/readme/ja.md
+!/docs/readme/ka.md
+!/docs/readme/kk.md
+!/docs/readme/km.md
+!/docs/readme/kn.md
+!/docs/readme/ko.md
+!/docs/readme/ku.md
+!/docs/readme/lo.md
+!/docs/readme/lt.md
+!/docs/readme/lv.md
+!/docs/readme/mk.md
+!/docs/readme/ml.md
+!/docs/readme/mn.md
+!/docs/readme/mr.md
+!/docs/readme/ms.md
+!/docs/readme/my.md
+!/docs/readme/nb.md
+!/docs/readme/ne.md
+!/docs/readme/nl.md
+!/docs/readme/pa.md
+!/docs/readme/pl.md
+!/docs/readme/ps.md
+!/docs/readme/pt-BR.md
+!/docs/readme/pt-PT.md
+!/docs/readme/ro.md
+!/docs/readme/ru.md
+!/docs/readme/sk.md
+!/docs/readme/sl.md
+!/docs/readme/sq.md
+!/docs/readme/sr.md
+!/docs/readme/sv.md
+!/docs/readme/sw.md
+!/docs/readme/ta.md
+!/docs/readme/te.md
+!/docs/readme/th.md
+!/docs/readme/tr.md
+!/docs/readme/uk.md
+!/docs/readme/ur.md
+!/docs/readme/vi.md
+!/docs/readme/zh-Hans.md
+!/docs/readme/zh-Hant.md
+!/docs/workspace.png
+!/notices/.gitattributes
+!/notices/DoumanAsh_clipboard-win_a71229f8eab05000491982a0e6b4b3e66b3e0c6c_LICENSE
+!/notices/aclysma_profiling_8271551172eb6fa4cba47369aedd93790c623df9_LICENSE-APACHE
+!/notices/aclysma_profiling_8271551172eb6fa4cba47369aedd93790c623df9_LICENSE-MIT
+!/notices/brendanzab_gl-rs_ea503e8d5fb6d73c6030e6191ce738cd3bf3433e_LICENSE
+!/notices/brendanzab_gl-rs_f150967b1c44ae888e6676f93f639ebc82771bdc_LICENSE
+!/notices/emilk_egui_1669e52a7ccfc3489c1b0999b9ed48894a0b3887_LICENSE-APACHE
+!/notices/emilk_egui_1669e52a7ccfc3489c1b0999b9ed48894a0b3887_LICENSE-MIT
+!/notices/google_angle_7403dd2cd3764fe96660fe09892e764e9ae1dbca_LICENSE
+!/notices/nodable_val-parsers_ac48e7ea591da372be023a481875c747535812b3_LICENSE
+!/notices/node-LICENSE
+!/notices/sources.json
+!/notices/tradingview_fancy-canvas_7ece7601f05b624496f485cee65789ad691427df_LICENSE
+!/notices/tradingview_lightweight-charts_0bad38a070220e6315aa779bb80483fe97cf6d1b_NOTICE
+!/package-lock.json
+!/package.json
+!/packaging/README.md
+!/packaging/package.py
+!/packaging/windows.iss
+!/scripts/audit-pine.js
+!/scripts/audit-publications.js
+!/scripts/build.py
+!/scripts/console.py
+!/scripts/credits.js
+!/scripts/import-editions.js
+!/scripts/import-library.js
+!/scripts/replay-pine.js
+!/scripts/setup-intrabar.js
+!/scripts/upgrade.py
+!/scripts/verify-pine-market.js
+!/scripts/versions.py
+!/scripts/workspace-sources.js
+!/src/bitget-perps.js
+!/src/chart-candle-feeds.js
+!/src/chart-candle-stream.js
+!/src/check-install.js
+!/src/coinbase-seconds.js
+!/src/data-sources.js
+!/src/desktop/Cargo.lock
+!/src/desktop/Cargo.toml
+!/src/desktop/build.rs
+!/src/desktop/src/language.rs
+!/src/desktop/src/main.rs
+!/src/desktop/src/monitor.rs
+!/src/feeds.js
+!/src/app-config.js
+!/src/history-backup.js
+!/src/kraken-history.js
+!/src/launch.js
+!/src/library.js
+!/src/market-day.js
+!/src/market-decimals.js
+!/src/markets.js
+!/src/workspace-engine.js
+!/src/workspace/alerts.mjs
+!/src/workspace/booker.mjs
+!/src/workspace/capabilities.mjs
+!/src/workspace/chart.mjs
+!/src/workspace/columns.mjs
+!/src/workspace/condition-engine.js
+!/src/workspace/condition-panel.js
+!/src/workspace/conditions.mjs
+!/src/workspace/context.js
+!/src/workspace/contract-panel.js
+!/src/workspace/contract-source.js
+!/src/workspace/contract-studies.mjs
+!/src/workspace/contracts.js
+!/src/workspace/core.mjs
+!/src/workspace/data-window.mjs
+!/src/workspace/delta-panel.js
+!/src/workspace/desk.css
+!/src/workspace/desk.js
+!/src/workspace/drawing-geometry.mjs
+!/src/workspace/drawing-properties.mjs
+!/src/workspace/drawing-scope.mjs
+!/src/workspace/drawings.mjs
+!/src/workspace/editor.js
+!/src/workspace/events.js
+!/src/workspace/financials.mjs
+!/src/workspace/flow-panel.js
+!/src/workspace/flow-view.mjs
+!/src/workspace/flows.js
+!/src/workspace/funding-panel.js
+!/src/workspace/history.mjs
+!/src/workspace/inbox.mjs
+!/src/workspace/indicators.mjs
+!/src/workspace/interface.mjs
+!/src/workspace/lang/af.json
+!/src/workspace/lang/am.json
+!/src/workspace/lang/ar.json
+!/src/workspace/lang/az.json
+!/src/workspace/lang/be.json
+!/src/workspace/lang/bg.json
+!/src/workspace/lang/bn.json
+!/src/workspace/lang/bs.json
+!/src/workspace/lang/ca.json
+!/src/workspace/lang/cs.json
+!/src/workspace/lang/da.json
+!/src/workspace/lang/de.json
+!/src/workspace/lang/el.json
+!/src/workspace/lang/en.json
+!/src/workspace/lang/es.json
+!/src/workspace/lang/et.json
+!/src/workspace/lang/eu.json
+!/src/workspace/lang/fa.json
+!/src/workspace/lang/fi.json
+!/src/workspace/lang/fil.json
+!/src/workspace/lang/fr.json
+!/src/workspace/lang/ga.json
+!/src/workspace/lang/gu.json
+!/src/workspace/lang/ha.json
+!/src/workspace/lang/he.json
+!/src/workspace/lang/hi.json
+!/src/workspace/lang/hr.json
+!/src/workspace/lang/hu.json
+!/src/workspace/lang/hy.json
+!/src/workspace/lang/id.json
+!/src/workspace/lang/ig.json
+!/src/workspace/lang/index.json
+!/src/workspace/lang/is.json
+!/src/workspace/lang/it.json
+!/src/workspace/lang/ja.json
+!/src/workspace/lang/ka.json
+!/src/workspace/lang/kk.json
+!/src/workspace/lang/km.json
+!/src/workspace/lang/kn.json
+!/src/workspace/lang/ko.json
+!/src/workspace/lang/ku.json
+!/src/workspace/lang/lo.json
+!/src/workspace/lang/lt.json
+!/src/workspace/lang/lv.json
+!/src/workspace/lang/mk.json
+!/src/workspace/lang/ml.json
+!/src/workspace/lang/mn.json
+!/src/workspace/lang/mr.json
+!/src/workspace/lang/ms.json
+!/src/workspace/lang/my.json
+!/src/workspace/lang/nb.json
+!/src/workspace/lang/ne.json
+!/src/workspace/lang/nl.json
+!/src/workspace/lang/pa.json
+!/src/workspace/lang/pl.json
+!/src/workspace/lang/ps.json
+!/src/workspace/lang/pt-BR.json
+!/src/workspace/lang/pt-PT.json
+!/src/workspace/lang/ro.json
+!/src/workspace/lang/ru.json
+!/src/workspace/lang/sk.json
+!/src/workspace/lang/sl.json
+!/src/workspace/lang/sq.json
+!/src/workspace/lang/sr.json
+!/src/workspace/lang/sv.json
+!/src/workspace/lang/sw.json
+!/src/workspace/lang/ta.json
+!/src/workspace/lang/te.json
+!/src/workspace/lang/th.json
+!/src/workspace/lang/tr.json
+!/src/workspace/lang/uk.json
+!/src/workspace/lang/ur.json
+!/src/workspace/lang/vi.json
+!/src/workspace/lang/zh-Hans.json
+!/src/workspace/lang/zh-Hant.json
+!/src/workspace/layout-copies.mjs
+!/src/workspace/layout-panel.js
+!/src/workspace/layouts.mjs
+!/src/workspace/ledger.js
+!/src/workspace/legends.mjs
+!/src/workspace/liquidation-map.js
+!/src/workspace/liquidation-panel.js
+!/src/workspace/list-files.mjs
+!/src/workspace/list-history.js
+!/src/workspace/lists.mjs
+!/src/workspace/market-signals.mjs
+!/src/workspace/market-watch.js
+!/src/workspace/markets.mjs
+!/src/workspace/native-studies.mjs
+!/src/workspace/network-metrics.mjs
+!/src/workspace/network-panel.js
+!/src/workspace/network-source.js
+!/src/workspace/object-tree.mjs
+!/src/workspace/order-editor.js
+!/src/workspace/paper.mjs
+!/src/workspace/pine-fixtures.mjs
+!/src/workspace/pine-repairs.mjs
+!/src/workspace/pref-panel.js
+!/src/workspace/pref-sync.mjs
+!/src/workspace/quote-screen.js
+!/src/workspace/recording.js
+!/src/workspace/recovery.mjs
+!/src/workspace/replay-account.js
+!/src/workspace/replay-clock.mjs
+!/src/workspace/replay-panel.js
+!/src/workspace/research.js
+!/src/workspace/rule-management.mjs
+!/src/workspace/rule-panel.js
+!/src/workspace/screens.mjs
+!/src/workspace/session-bars.mjs
+!/src/workspace/settlement.js
+!/src/workspace/signal-panel.js
+!/src/workspace/simulated-session.mjs
+!/src/workspace/strategy-program.mjs
+!/src/workspace/streams.js
+!/src/workspace/studies.js
+!/src/workspace/study-plans.mjs
+!/src/workspace/technical-panel.js
+!/src/workspace/technical.mjs
+!/src/workspace/trading.js
+!/src/workspace/venue-analysis.js
+!/src/workspace/venue-matrix.mjs
+!/src/workspace/venue-panel.js
+!/src/workspace/views.js
+!/src/workspace/volume-delta.mjs
+!/src/workspace/windows.js
+!/src/workspace/workspace-controls.js
+!/src/workspace/xa.mjs
+!/src/pine-alerts.js
+!/src/pine-audit-fingerprint.js
+!/src/pine-coinbase-recovery.js
+!/src/pine-data.js
+!/src/pine-fill-message.js
+!/src/pine-overloads.js
+!/src/pine-plot-alerts.js
+!/src/pine-qualified.js
+!/src/pine-realtime-client.js
+!/src/pine-realtime-drawings.js
+!/src/pine-realtime-libraries.js
+!/src/pine-realtime-protocol.js
+!/src/pine-realtime-request-expression.js
+!/src/pine-realtime-security.js
+!/src/pine-realtime-state.js
+!/src/pine-realtime-tables.js
+!/src/pine-realtime-worker.js
+!/src/pine-realtime.js
+!/src/pine-runner.js
+!/src/pine-spreads.js
+!/src/pine-tick-history.js
+!/src/pine-tick-journal.js
+!/src/pine-tick-scanner.js
+!/src/pine-tick-service.js
+!/src/pine-worker-runtime.js
+!/src/premium.js
+!/src/prepare-pine.js
+!/src/public/alert-clips.js
+!/src/public/app.js
+!/src/public/chart-history.js
+!/src/public/chart-layouts.js
+!/src/public/chart-stream.js
+!/src/public/chart-styles.js
+!/src/public/chart-timing.js
+!/src/public/chart-tools.js
+!/src/public/data-sources.js
+!/src/public/desktop-alerts.js
+!/src/public/drawing-shapes.js
+!/src/public/drawing-tools.js
+!/src/public/index.html
+!/src/public/library-filter.js
+!/src/public/market-price.js
+!/src/public/paper.js
+!/src/public/pine-calculation.js
+!/src/public/pine-imports.js
+!/src/public/pine-input.js
+!/src/public/pine-worker.js
+!/src/public/studio.html
+!/src/public/studio.js
+!/src/public/style.css
+!/src/public/tones.js
+!/src/public/volume-profile.js
+!/src/public/watchlists.js
+!/src/public/workspace-drawings.js
+!/src/public/workspace.js
+!/src/public/xa-indicators.js
+!/src/public/xa.png
+!/src/publication-checks.js
+!/src/published-libraries.js
+!/src/rate-history.js
+!/src/reference-markets.js
+!/src/rule-transfer.js
+!/src/scanner.js
+!/src/server.js
+!/src/service-version.js
+!/src/source-controls.js
+!/src/source-metrics.js
+!/src/trade-sequence.js
+!/src/usd-markets.js
+!/src/watchlists.js
+!/src/webhook-bars.js
+!/tests/chart-layouts.case.js
+!/tests/health.case.js
+!/tests/market-day.case.js
+!/tests/provider-matrix.case.js
+!/tests/volume-profile.case.js
+
+# Local workspaces, private tools and generated output
+/xapr/
+/data/
+/.runtime/
+/dist/
+/runtime/
+/node_modules/
+/src/desktop/target/
+/scripts/operator/
+/checks/
+/build/
+/staging/
+/logs/
+/temp/
+
+# Local working files, recovery records and source history
+/Development/

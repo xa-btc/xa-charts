@@ -1,0 +1,36 @@
+// ########################################################################### 
+// ##### BITGET CANDLE COMPARE INDICATOR (UNCHECK VALUES IN STATUS LINE) #####
+// ########################################################################### 
+
+// Don't get rekt trading like a newb when other exchanges are trading lower. -XA-
+
+//@version=5
+// Exchange Comparison Indicator - Candles
+indicator("ECI - Bitget USDT", shorttitle="ECI - Bitget", overlay=true)
+
+// Extract the base currency from the current symbol
+baseCurrency = syminfo.basecurrency
+
+// Define the pairs for Bitget
+bitgetSymbol = baseCurrency + "USDT"
+
+// Fetch the OHLC data from each exchange
+getOhlcData(exchangeSymbol) =>
+    o = request.security(exchangeSymbol, timeframe.period, open)
+    h = request.security(exchangeSymbol, timeframe.period, high)
+    l = request.security(exchangeSymbol, timeframe.period, low)
+    c = request.security(exchangeSymbol, timeframe.period, close)
+    [o, h, l, c]
+
+[bitgetOpen, bitgetHigh, bitgetLow, bitgetClose] = getOhlcData("BITGET:" + bitgetSymbol)
+
+// Plotting the candles for each exchange
+plotcandle(bitgetOpen, bitgetHigh, bitgetLow, bitgetClose, color=color.rgb(84, 198, 147, 100), bordercolor=color.rgb(84, 198, 147, 85), wickcolor=color.rgb(84, 198, 147, 85))
+
+// Create a dynamic horizontal line for the current price
+var line currentPriceLine = na
+if na(currentPriceLine)
+    currentPriceLine := line.new(x1=na, y1=bitgetClose, x2=na, y2=bitgetClose, width=1, color=color.new(color.red, 75), extend=extend.both)
+else
+    line.set_y1(currentPriceLine, bitgetClose)
+    line.set_y2(currentPriceLine, bitgetClose)
